@@ -1,3 +1,5 @@
+[![Netlify Status](https://api.netlify.com/api/v1/badges/015fa632-4655-4bfd-95b1-b1a85b5f3d81/deploy-status)](https://app.netlify.com/sites/highlifechurch/deploys)
+
 # Highlife Church (Static, Gatsby/Netlify)
 
 Port to Gatsby of the Highlife Church website
