@@ -4,6 +4,7 @@ import HeroHome from "../components/HeroHome";
 import HomeSection, { Styles } from "../components/HomeSection";
 import Footer from "../components/Footer";
 import { graphql } from "gatsby";
+import AlertBar from "../components/AlertBar";
 
 const IndexPage = props => {
     const {
@@ -13,6 +14,7 @@ const IndexPage = props => {
     } = props.data.file.childMarkdownRemark.frontmatter;
     return (
         <Layout>
+            <AlertBar />
             <HeroHome content={header} />
             <HomeSection content={about} style={Styles.Image} />
             <HomeSection content={contact} style={Styles.Solid} />
