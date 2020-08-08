@@ -1,8 +1,9 @@
 import styled from "styled-components";
 import { md } from "../../constants/MediaQueries";
+import { navy } from "../../constants/Colors";
 
 export const Outer = styled.div<{ img: string }>`
-    background-color: green;
+	background-color: ${navy};
     padding: 50px 0;
 	background-image: url('${({ img }) => img}');
 	background-size: cover;
