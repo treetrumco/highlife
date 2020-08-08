@@ -12,9 +12,13 @@ module.exports = {
     plugins: [
         `gatsby-plugin-react-helmet`,
         `gatsby-plugin-sharp`,
-        `gatsby-plugin-typescript`,
+        {
+            resolve: `gatsby-plugin-typescript`,
+            options: {
+                include: `${__dirname}/src/custom.d.ts`
+            }
+        },
         `gatsby-plugin-styled-components`,
-        `gatsby-plugin-sass`,
         `gatsby-transformer-sharp`,
         `gatsby-transformer-remark`,
         {

@@ -3,7 +3,7 @@ backend:
   branch: master
 
 # Enable this when running the backend proxy server with `npx netlify-cms-proxy-server`
-# local_backend: true
+local_backend: true
 
 media_folder: static/images
 public_folder: ../../static/images
@@ -16,7 +16,6 @@ collections:
         name: "home"
         file: "content/pages/home.md"
         fields:
-          - { label: "Title", name: "title", widget: "string" }
-          - { label: "Body", name: "body", widget: "markdown" }
-          - { label: "CTA Text", name: "cta_text", widget: "string" }
-          - { label: "CTA Link", name: "cta_link", widget: "string" }
+          - { label: 'Header', name: 'header', widget: 'markdown' }
+          - { label: 'About', name: 'about', widget: 'markdown' }
+          - { label: 'Contact', name: 'contact', widget: 'markdown' }
