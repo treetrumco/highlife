@@ -14,9 +14,9 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
 header: |-
-  ### There is power in the name of Jesus - 2020 The Year of Prayer
-
   ## We are currently not meeting due to Coronavirus (COVID-19)
+
+  ### There is power in the name of Jesus - 2020 The Year of Prayer
 
   *East Bowral Community Centre*\
   *Boardman Rd, corner Emily Cct*\

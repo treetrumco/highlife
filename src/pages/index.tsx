@@ -18,7 +18,6 @@ const IndexPage = props => {
             <HeroHome content={header} />
             <HomeSection content={about} style={Styles.Image} />
             <HomeSection content={contact} style={Styles.Solid} />
-            <Footer />
         </Layout>
     );
 };

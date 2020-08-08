@@ -96,6 +96,12 @@ export const GlobalStyles = createGlobalStyle`
             font-size: 16px;
         }
     }
+
+    .page-content {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
 `;
 
 export default GlobalStyles;

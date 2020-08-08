@@ -8,6 +8,7 @@ const Outer = styled.div`
     background-color: ${navy};
     text-align: center;
     color: white;
+    margin-top: auto;
 
     p {
         font-size: 14px;

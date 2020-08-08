@@ -1,6 +1,8 @@
 import React, { Fragment } from "react";
 import GlobalStyles from "./GlobalStyles";
 import SEO from "./seo";
+import Footer from "./Footer";
+
 interface Props {
     children: React.ReactNode;
 }
@@ -10,7 +12,10 @@ const Layout = ({ children }: Props) => {
         <Fragment>
             <SEO />
             <GlobalStyles />
-            {children}
+            <div className="page-content">
+                <div className="page-content__main">{children}</div>
+                <Footer />
+            </div>
         </Fragment>
     );
 };

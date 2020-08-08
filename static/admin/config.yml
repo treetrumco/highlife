@@ -19,3 +19,11 @@ collections:
           - { label: 'Header', name: 'header', widget: 'markdown' }
           - { label: 'About', name: 'about', widget: 'markdown' }
           - { label: 'Contact', name: 'contact', widget: 'markdown' }
+  - name: "custom-pages"
+    label: "Custom Pages"
+    folder: content/custom-pages
+    create: true
+    fields:
+      - { label: 'Title', name: 'title', widget: 'string', required: true, hint: "Page title" }
+      - { label: 'Slug', name: 'slug', widget: 'string', required: true, hint: "Used to create the url for this page" }
+      - { label: 'Body', name: 'body', widget: 'markdown' }
