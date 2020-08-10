@@ -2,6 +2,7 @@ import React from "react";
 import { Container } from "../global";
 import styled from "styled-components";
 import { md } from "../../constants/MediaQueries";
+import Nav from "../nav";
 
 import HeroBg from "../../images/hero-bg.jpg";
 
@@ -18,13 +19,17 @@ const Outer = styled.div`
     }
 `;
 
-const HeroPage = (props: { title: string }) => {
+const HeroPage = (props: { title: string; subtitle?: string }) => {
     return (
-        <Outer>
-            <Container>
-                <h1>{props.title}</h1>
-            </Container>
-        </Outer>
+        <div style={{ position: "relative" }}>
+            <Nav />
+            <Outer>
+                <Container>
+                    <h1>{props.title}</h1>
+                    {!!props.subtitle && <h3>{props.subtitle}</h3>}
+                </Container>
+            </Outer>
+        </div>
     );
 };
 

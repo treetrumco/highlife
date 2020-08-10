@@ -12,7 +12,6 @@ const IndexPage = props => {
     } = props.data.file.childMarkdownRemark;
     return (
         <Layout>
-            <Nav />
             <HeroPage title={title}></HeroPage>
             <PageContent content={html}></PageContent>
         </Layout>

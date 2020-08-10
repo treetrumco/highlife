@@ -3,7 +3,7 @@ backend:
   branch: master
 
 # Enable this when running the backend proxy server with `npx netlify-cms-proxy-server`
-# local_backend: true
+local_backend: true
 
 media_folder: static/images
 public_folder: ../../static/images
@@ -25,5 +25,13 @@ collections:
     create: true
     fields:
       - { label: 'Title', name: 'title', widget: 'string', required: true, hint: "Page title" }
-      - { label: 'Slug', name: 'slug', widget: 'string', required: true, hint: "Used to create the url for this page" }
+      - { label: 'Body', name: 'body', widget: 'markdown' }
+  - name: "videos"
+    label: "Videos"
+    label_singular: "Video"
+    folder: content/videos
+    create: true
+    fields:
+      - { label: 'Title', name: 'title', widget: 'string', required: true, hint: "Page title" }
+      - { label: 'Date', name: 'date', widget: 'datetime', required: true, dateFormat: 'YYYY/MM/DD' }
       - { label: 'Body', name: 'body', widget: 'markdown' }

@@ -30,7 +30,7 @@ export const GlobalStyles = createGlobalStyle`
         }
     }
 
-    p, li {
+    p {
         margin: 24px 0;
 
         &:first-child {

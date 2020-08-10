@@ -25,4 +25,21 @@ export const Container = styled.div`
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 30px;
+
+    .embed-responsive {
+        position: relative;
+        padding-bottom: 56.25%;
+
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    p {
+        width: auto !important;
+    }
 `;

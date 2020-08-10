@@ -14,7 +14,6 @@ const IndexPage = props => {
     } = props.data.file.childMarkdownRemark.frontmatter;
     return (
         <Layout>
-            <AlertBar />
             <HeroHome content={header} />
             <HomeSection content={about} style={Styles.Image} />
             <HomeSection content={contact} style={Styles.Solid} />
