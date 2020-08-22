@@ -14,9 +14,7 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
 header: |-
-  ## We are currently not meeting due to Coronavirus (COVID-19)
-
-  ### There is power in the name of Jesus - 2020 The Year of Prayer
+  #### We are currently not meeting due to Coronavirus (COVID-19)
 
   *East Bowral Community Centre*\
   *Boardman Rd, corner Emily Cct*\
