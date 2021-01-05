@@ -17,12 +17,10 @@ header: >-
   #### We are currently not meeting due to Coronavirus (COVID-19)
 
 
-  *Although we are not formally meeting due to the impact of COVID-19, we do meet regulary in homes, coffee shops and parks.  If you would like to connect, please email [admin@highlifechurch.com.au](admin@highlifechurch.com.au)*
+  *Although we are not formally meeting due to the impact of COVID-19, we do meet regulary in homes, coffee shops and parks.  If you would like to connect, please email the address below.*
 
 
   *We have a curent COVID-19 safety plan and are registered as "COVID Safe."*
-
-
 
 
   *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, as soon as it opens.  This is expected to be some time in February 2020.  Stay tuned for more information and a start date.*
