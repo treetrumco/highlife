@@ -17,7 +17,7 @@ header: >-
   #### We are currently not meeting due to Coronavirus (COVID-19)
 
 
-  *Although we are not formally meeting due to the impact of COVID-19, we do meet regulary in homes, coffee shops and parks.  If you would like to connect, please email the address below.*
+  *Although we are not formally meeting due to the impact of COVID-19, we do meet regulary in homes, coffee shops and parks.  If you would like to connect, please email admin@highlifechurch.com.au*
 
 
   *We have a curent COVID-19 safety plan and are registered as "COVID Safe."*
@@ -35,7 +35,7 @@ about: >-
   ## About Highlife Church
 
 
-  We are an Independent Pentecostal Church. The presence of the Holy Spirit is powerful, praise and worship inspiring, messages challenging and equipping, new friends are made, and the home made food is delicious. Our Sunday services are held at the East Bowral Community Centre every week at 10am. We really look forward to seeing you then, but in the meantime if you require further information please let us know using the contact details below.
+  We are an Independent Pentecostal Church. The presence of the Holy Spirit is powerful, praise and worship inspiring, messages challenging and equipping, new friends are made, and the home made food is delicious. Our Sunday services will be held at the Renwick Community Centre every week at 9.30am.   Stay tuned for further information.  We really look forward to seeing you soon, but in the meantime if you require further information please let us know using the contact details below.
 
 
   ### Who We Are
