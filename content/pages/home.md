@@ -13,12 +13,26 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   pellentesque ac, condimentum id ante. Aliquam tincidunt dolor quis felis
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
-header: |-
+header: >-
   #### We are currently not meeting due to Coronavirus (COVID-19)
 
-  *East Bowral Community Centre*\
-  *Boardman Rd, corner Emily Cct*\
-  *East Bowral, NSW, 2576*
+
+  *Although we are not formally meeting due to the impact of COVID-19, we do meet regulary in homes, coffee shops and parks.  If you would like to connect, please email [admin@highlifechurch.com.au](admin@highlifechurch.com.au)*
+
+
+  *We have a curent COVID-19 safety plan and are registered as "COVID Safe."*
+
+
+
+
+  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, as soon as it opens.  This is expected to be some time in February 2020.  Stay tuned for more information and a start date.*
+
+
+  *Renwick Community Centre*\
+
+  *Whitfield Lane & Renwick Drive,*\
+
+  *Renwick, NSW, 2575*
 about: >-
   ## About Highlife Church
 
