@@ -23,7 +23,7 @@ header: >-
   *We have a curent COVID-19 safety plan and are registered as "COVID Safe."*
 
 
-  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, as soon as it opens.  This is expected to be some time in February 2020.  Stay tuned for more information and a start date.*
+  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, as soon as it opens.  This is expected to be some time in February 2021.  Stay tuned for more information and a start date.*
 
 
   *Renwick Community Centre*\
