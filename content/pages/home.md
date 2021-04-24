@@ -26,7 +26,7 @@ header: >-
   ![](../../static/images/covid-safe-badge-a3.jpg)
 
 
-  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, as soon as it opens.  This is expected to be some time in February 2021.  Stay tuned for more information and a start date.*
+  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, as soon as it opens.  This is expected to be some time in May 2021.  Stay tuned for more information and a start date.*
 
 
   *Renwick Community Centre*\
