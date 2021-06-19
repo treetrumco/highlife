@@ -14,10 +14,9 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
 header: >-
-  #### We are currently not meeting due to Coronavirus (COVID-19)
-
-
-  *Although we are not formally meeting due to the impact of COVID-19, we do meet regulary in homes, coffee shops and parks.  If you would like to connect, please email admin@highlifechurch.com.au*
+  *Although we are not formally meeting due to the impact of COVID-19, we do
+  meet regulary in homes, coffee shops and parks.  If you would like to connect,
+  please email admin@highlifechurch.com.au*
 
 
   *We have a current COVID-19 safety plan and are registered as "COVID Safe."*
@@ -26,7 +25,7 @@ header: >-
   ![](../../static/images/covid-safe-badge-a3.jpg)
 
 
-  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, as soon as it opens.  This is expected to be some time in May 2021.  Stay tuned for more information and a start date.*
+  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, on Sunday 18 July 2021.  More information to follow.*
 
 
   *Renwick Community Centre*\
