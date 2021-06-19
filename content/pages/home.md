@@ -30,7 +30,7 @@ header: >-
 
   *Renwick Community Centre*\
 
-  *Whitfield Lane & Renwick Drive,*\
+  *Cnr Renwick Drive & Langley Avenue*\
 
   *Renwick, NSW, 2575*
 about: >-
