@@ -25,7 +25,7 @@ header: >-
   ![](../../static/images/covid-safe-badge-a3.jpg)
 
 
-  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, on Sunday 18 July 2021.  More information to follow.*
+  *We are excited to announce that we expect to start formal church meetings at the brand new Renwick Community Centre, very soon.  More information to follow.*
 
 
   *Renwick Community Centre*\
