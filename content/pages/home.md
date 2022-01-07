@@ -14,13 +14,7 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
 header: >-
-  *Although we are not formally meeting due to the impact of COVID-19, we do
-  meet regulary in homes, coffee shops and parks.  If you would like to connect,
-  please email admin@highlifechurch.com.au*
-
-
-  *We have a current COVID-19 safety plan and are registered as "COVID Safe."*
-
+  
 
   ![](../../static/images/covid-safe-badge-a3.jpg)
 
