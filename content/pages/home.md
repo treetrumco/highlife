@@ -20,14 +20,14 @@ header: >-
   *We would love to see you there at 9.30am!*
 
 
-  *Renwick Community Centre*\
+  *[Renwick Community Centre](https://www.google.com/maps/place/Landcom/@-34.4505546,150.4714256,17z/data=!4m5!3m4!1s0x6b13a3c1769eb9a5:0xccb7f5cc3f522d1a!8m2!3d-34.4535166!4d150.4708151)*\
 
   *Cnr Renwick Drive & Langley Avenue*\
 
   *Renwick, NSW, 2575*
 about: >-
   ##
-  <https://www.google.com/maps/place/Landcom/@-34.4505546,150.4714256,17z/data=!4m5!3m4!1s0x6b13a3c1769eb9a5:0xccb7f5cc3f522d1a!8m2!3d-34.4535166!4d150.4708151>About
+  [](https://www.google.com/maps/place/Landcom/@-34.4505546,150.4714256,17z/data=!4m5!3m4!1s0x6b13a3c1769eb9a5:0xccb7f5cc3f522d1a!8m2!3d-34.4535166!4d150.4708151)About
   Highlife Church
 
 
