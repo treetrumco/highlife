@@ -1,8 +1,15 @@
+const fs = require("fs");
+const path = require("path");
+
 const title = `Highlife Church - The Southern Highlands Newest Church`;
 const short_title = "highlife-church";
 const description = `Highlife Church - The Southern Highlands Newest Church`;
 const favicon = "src/images/favicon.png";
 const theme_color = "#3E90A9";
+
+const customPagesExist = fs.existsSync(
+    path.join(__dirname, "./content/custom-pages")
+);
 
 module.exports = {
     siteMetadata: {
@@ -28,13 +35,15 @@ module.exports = {
                 path: `${__dirname}/content/pages`
             }
         },
-        {
-            resolve: `gatsby-source-filesystem`,
-            options: {
-                name: `custom-pages`,
-                path: `${__dirname}/content/custom-pages`
-            }
-        },
+        customPagesExist
+            ? {
+                  resolve: `gatsby-source-filesystem`,
+                  options: {
+                      name: `custom-pages`,
+                      path: `${__dirname}/content/custom-pages`
+                  }
+              }
+            : false,
         {
             resolve: `gatsby-source-filesystem`,
             options: {
@@ -69,5 +78,5 @@ module.exports = {
             }
         },
         `gatsby-plugin-netlify-cms`
-    ]
+    ].filter(Boolean)
 };

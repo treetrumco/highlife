@@ -19,13 +19,13 @@ collections:
           - { label: 'Header', name: 'header', widget: 'markdown' }
           - { label: 'About', name: 'about', widget: 'markdown' }
           - { label: 'Contact', name: 'contact', widget: 'markdown' }
-  - name: "custom-pages"
-    label: "Custom Pages"
-    folder: content/custom-pages
-    create: true
-    fields:
-      - { label: 'Title', name: 'title', widget: 'string', required: true, hint: "Page title" }
-      - { label: 'Body', name: 'body', widget: 'markdown' }
+  # - name: "custom-pages"
+  #   label: "Custom Pages"
+  #   folder: content/custom-pages
+  #   create: true
+  #   fields:
+  #     - { label: 'Title', name: 'title', widget: 'string', required: true, hint: "Page title" }
+  #     - { label: 'Body', name: 'body', widget: 'markdown' }
   - name: "videos"
     label: "Videos"
     label_singular: "Video"
