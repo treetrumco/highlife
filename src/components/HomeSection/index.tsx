@@ -4,29 +4,29 @@ import { md } from "../../constants/MediaQueries";
 import { Container, Markdown } from "../global";
 import AboutBG from "../../images/about-bg.png";
 
-export enum Styles {
+export enum Appearances {
     Solid = "solid",
     Image = "image"
 }
 
 interface Props {
     content: string;
-    style: Styles;
+    appearance: Appearances;
 }
 
-export const Outer = styled.div<{ style: Styles }>`
+export const Outer = styled.div<{ appearance: Appearances }>`
     padding: 50px 0;
 
-    ${({ style }) => {
+    ${({ appearance: style }) => {
         switch (style) {
-            case Styles.Image:
+            case Appearances.Image:
                 return css`
                     background-image: url(${AboutBG});
                     background-position: center;
                     background-size: cover;
                     color: white;
                 `;
-            case Styles.Solid:
+            case Appearances.Solid:
             default:
                 return css`
                     background-color: rgba(0, 0, 0, 0.05);
@@ -47,7 +47,7 @@ export const Inner = styled.div`
 
 const HomeSection = (props: Props) => {
     return (
-        <Outer style={props.style}>
+        <Outer appearance={props.appearance}>
             <Container>
                 <Inner>
                     <Markdown input={props.content} />

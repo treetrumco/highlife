@@ -1,7 +1,7 @@
 import React from "react";
 import Layout from "../components/layout";
 import HeroHome from "../components/HeroHome";
-import HomeSection, { Styles } from "../components/HomeSection";
+import HomeSection, { Appearances } from "../components/HomeSection";
 import Footer from "../components/Footer";
 import { graphql } from "gatsby";
 import AlertBar from "../components/AlertBar";
@@ -15,8 +15,8 @@ const IndexPage = props => {
     return (
         <Layout>
             <HeroHome content={header} />
-            <HomeSection content={about} style={Styles.Image} />
-            <HomeSection content={contact} style={Styles.Solid} />
+            <HomeSection content={about} appearance={Appearances.Image} />
+            <HomeSection content={contact} appearance={Appearances.Solid} />
         </Layout>
     );
 };

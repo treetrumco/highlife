@@ -7,10 +7,6 @@ const description = `Highlife Church - The Southern Highlands Newest Church`;
 const favicon = "src/images/favicon.png";
 const theme_color = "#3E90A9";
 
-const customPagesExist = fs.existsSync(
-    path.join(__dirname, "./content/custom-pages")
-);
-
 module.exports = {
     siteMetadata: {
         title: title,
@@ -35,15 +31,6 @@ module.exports = {
                 path: `${__dirname}/content/pages`
             }
         },
-        customPagesExist
-            ? {
-                  resolve: `gatsby-source-filesystem`,
-                  options: {
-                      name: `custom-pages`,
-                      path: `${__dirname}/content/custom-pages`
-                  }
-              }
-            : false,
         {
             resolve: `gatsby-source-filesystem`,
             options: {
