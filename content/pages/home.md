@@ -14,7 +14,7 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
 header: >-
-  ![](../../static/images/covid-safe-badge-a3.jpg)
+  ![]()
 
 
   *We are excited to announce that our first formal church meetings at the brand new Renwick Community Centre, is on Sunday 30 January 2022.  We would love to see you there at 9.30am!*
@@ -29,7 +29,7 @@ about: >-
   ## About Highlife Church
 
 
-  We are an Independent Pentecostal Church. The presence of the Holy Spirit is powerful, praise and worship inspiring, messages challenging and equipping, new friends are made, and the home made food is delicious. Our Sunday services are held at the Renwick Community Centre every week at 9.30am starting on Sunday 30 January 2022..   We really look forward to seeing you soon, but in the meantime if you require further information please let us know using the contact details below.
+  We are an Independent Pentecostal Church. The presence of the Holy Spirit is powerful, praise and worship inspiring, messages challenging and equipping, new friends are made, and the home made food is delicious. Our Sunday services are held at the Renwick Community Centre every week at 9.30am starting on Sunday 30 January 2022.   We really look forward to seeing you soon, but in the meantime if you require further information please let us know using the contact details below.
 
 
   ### Who We Are
