@@ -59,4 +59,6 @@ contact: |-
 
   *You can contact us directly by email at*\
   *[admin@highlifechurch.com.au](mailto:admin@highlifechurch.com.au)*
+
+  *[Or visit our facebook page](https://www.facebook.com/highlifeCh)*
 ---
