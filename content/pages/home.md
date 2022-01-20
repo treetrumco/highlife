@@ -27,7 +27,7 @@ about: >-
   Highlife Church
 
 
-  We are an Independent Pentecostal Church. The presence of the Holy Spirit is powerful, praise and worship inspiring, and messages challenging and equipping, new friends are made. Our Sunday services are held at Renwick Community Centre every week at 9.30am starting on Sunday 30 January 2022.   We really look forward to seeing you soon, but in the meantime if you require further information please let us know using the contact details below.
+  We are an Independent Pentecostal Church. The presence of the Holy Spirit is powerful, praise and worship is inspiring, and the messages are challenging and equipping. Our Sunday services are held at Renwick Community Centre every week at 9.30am starting on Sunday 30 January 2022.   We really look forward to seeing you soon, but in the meantime if you require further information please let us know using the contact details below.
 
 
   ### Who We Are
