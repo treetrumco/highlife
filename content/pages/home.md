@@ -13,13 +13,19 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   pellentesque ac, condimentum id ante. Aliquam tincidunt dolor quis felis
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
-header: |-
-  ***We are excited to announce that our first formal church meeting at the*** \
+header: >-
+  ***We are excited to announce that our first service at our new venue, the***
+  \
+
   ***brand new Renwick Community Centre, is on Sunday 30 January 2022.***  \
+
   ***We would love to see you there at 9.30am!***
 
+
   ***Renwick Community Centre***\
+
   ***Cnr Renwick Drive & Langley Avenue***\
+
   ***Renwick, NSW, 2575***
 about: >-
   ##
