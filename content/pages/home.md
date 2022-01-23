@@ -40,7 +40,7 @@ about: >-
   ## Pastors
 
 
-  ![](../../static/images/tim-and-ange.jpg)
+  ![](https://raw.githubusercontent.com/treetrum/highlife-gatsby/master/static/images/tim-and-ange.jpg?token=GHSAT0AAAAAABQ3XAF2MCX6YKMUXBXKLCNOYPN24RQ)
 
 
   Tim and Angela have been married for over 33 years and have always been dedicated in serving the local church and caring for people.  Tim has a powerful testimony of God's redemptive power and his preaching is encouraging and empowering.  Angela is passionate in caring for people and in praying for healing.  She has been witness to many miracles of God's healing power.
