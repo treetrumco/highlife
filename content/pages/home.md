@@ -13,19 +13,13 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   pellentesque ac, condimentum id ante. Aliquam tincidunt dolor quis felis
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
-header: >-
-  ***We are excited to announce that our first service at our new venue, the***
-  \
-
-  ***brand new Renwick Community Centre, is on Sunday 30 January 2022.***  \
-
-  ***We would love to see you there at 9.30am!***
-
+header: |-
+  *We are excited to announce that our first service at our new venue, the* \
+  *brand new Renwick Community Centre, is on Sunday 30 January 2022.*  \
+  *We would love to see you there at 9.30am!*
 
   ***Renwick Community Centre***\
-
   ***Cnr Renwick Drive & Langley Avenue***\
-
   ***Renwick, NSW, 2575***
 about: >-
   ##
@@ -52,7 +46,7 @@ about: >-
   ## Our Worship
 
 
-  Our brother and sister team of Josh and Georgia having been involved in worship for many years, are gifted musicians and worship leaders.  We believe that heartfelt worship brings us into the presence of God.  *Psalm 100:4 "You can pass through his open gates with the password of praise.  Come right into his presence with thanksgiving.  Come bring your thank offering to him and affectionately bless his beautiful name!"*
+  Our brother and sister team, Josh and Georgia have been involved in worship for many years, and are gifted musicians and worship leaders.  We believe that heartfelt worship brings us into the presence of God.  *Psalm 100:4 "You can pass through his open gates with the password of praise.  Come right into his presence with thanksgiving.  Come bring your thank offering to him and affectionately bless his beautiful name!"*
 
 
   ## Prayer Ministry
