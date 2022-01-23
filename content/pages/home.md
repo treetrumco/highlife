@@ -52,7 +52,9 @@ about: >-
   ## Prayer Ministry
 
 
-  Details to follow.  Contact us for more information.
+  Elaine has been involved in prayer ministry for over 25 years and is our prayer minister.  We have a passion for the restoration of the christian family, to train and equip with bibical keys to love others to life.  Elaine has witnessed miracles and transformation in the lives of others, individually and in familes, as hearts are healed from life's hurts.  *Luke 4:18 "The Spirit of the Lord is upon me, for he has anointed me to bring Good News to the poor.  He has sent me to proclaim that captives will be released, that the blind will see, that the oppressed will be set free."*\
+
+  Please contact us for further information.
 contact: |-
   # Contact
 
