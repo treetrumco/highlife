@@ -40,7 +40,7 @@ about: >-
   We are passionate about the local Church in our community, and see the love of God touch every person.  Our desire is to see people set free by the power of God and the promises of His word, to bring healing, wholeness and victory.  The church is a place of hope, faith and worship where God is the centre of every life.  We believe His word is true for living sucessfully everyday in all circumstances.
 
 
-  We love God's presence and opur hope is that every believer will personally experience the powerful presence of the Holy Spirit to transform lives.
+  We love God's presence and our hope is that every believer will personally experience the powerful presence of the Holy Spirit to transform lives.
 
 
   ## Our Pastors
