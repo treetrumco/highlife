@@ -27,11 +27,11 @@ about: >-
   Story
 
 
-  Highlife Church was established in 2016.  God's desire is that every believer is called to a higher purpose in Him.  *Revelation 4:1 Then suddenly, after I wrote down these messages, I saw a portal open into the heavenly realm, and the same trumpet-voice I heard speaking with me at the beginning\[a] said, “Ascend into this realm! I want to reveal to you what must happen after this.”*\
+  Highlife Church was established in 2016.  God's desire is that every believer is called to a higher purpose in Him, through intimacy with Christ.  *Revelation 4:1 Then suddenly, after I wrote down these messages, I saw a portal open into the heavenly realm, and the same trumpet-voice I heard speaking with me at the beginning\[a] said, “Ascend into this realm! I want to reveal to you what must happen after this.”*\
 
   \
 
-  We are passionate about the local Church in our community, and see the love of God touch every person.  Our desire is to see people set free by the power of God and the promises of His word, to bring healing, wholeness and victory.  The church is a place of hope, faith and worship where God is the centre of every life.  We believe His word is true for living sucessfully everyday in all circumstances.
+  We are passionate about the local Church in our community, and to see the love of God touch every person.  Our desire is to see people set free by the power of God and the promises of His word, to bring healing, wholeness and victory.  Our church is a place of hope, faith and worship where we put God first.  We believe His word is true for living sucessfully everyday in all circumstances.
 
 
   We love God's presence and our hope is that every believer will personally experience the powerful presence of the Holy Spirit to transform lives.
@@ -43,7 +43,7 @@ about: >-
   ![](../../static/images/tim-and-ange.jpg)
 
 
-  Tim and Angela have been married for over 33 years and have always been dedicated in serving the local church and caring for people.  Tim has a powerful testimony of Gods redemptive power and his preaching is encouraging and empowering.  Angela is passionate in caring for people and in praying for the sick to be healed.  She has been witness to many miracles of Gods healing power.
+  Tim and Angela have been married for over 33 years and have always been dedicated in serving the local church and caring for people.  Tim has a powerful testimony of God's redemptive power and his preaching is encouraging and empowering.  Angela is passionate in caring for people and in praying for healing.  She has been witness to many miracles of God's healing power.
 
 
   ## Worship
@@ -55,7 +55,7 @@ about: >-
   ## Prayer Ministry
 
 
-  Elaine has been involved in prayer ministry for over 25 years and is our prayer minister.  We have a passion for the restoration of the christian family, to train and equip with bibical keys to love others to life.  Elaine has witnessed miracles and transformation in the lives of others, individually and in familes, as hearts are healed from life's hurts.  *Luke 4:18 "The Spirit of the Lord is upon me, for he has anointed me to bring Good News to the poor.  He has sent me to proclaim that captives will be released, that the blind will see, that the oppressed will be set free."*\
+  Elaine has been involved in prayer ministry for over 25 years and is our prayer minister.  We have a passion for the restoration of the christian family, to train and equip individuals with bibical keys to help others.  Elaine has witnessed miracles and transformation in the lives of others, individually and in familes, as hearts are healed from life's hurts.  *Luke 4:18 "The Spirit of the Lord is upon me, for he has anointed me to bring Good News to the poor.  He has sent me to proclaim that captives will be released, that the blind will see, that the oppressed will be set free."*\
 
   Please contact us for further information.
 contact: |-
