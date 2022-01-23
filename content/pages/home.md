@@ -14,46 +14,45 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
 header: |-
-  *We are excited to announce that our first formal church meeting at the* \
-  *brand new Renwick Community Centre, is on Sunday 30 January 2022.*  \
-  *We would love to see you there at 9.30am!*
+  ***We are excited to announce that our first formal church meeting at the*** \
+  ***brand new Renwick Community Centre, is on Sunday 30 January 2022.***  \
+  ***We would love to see you there at 9.30am!***
 
-  *Renwick Community Centre*\
-  *Cnr Renwick Drive & Langley Avenue*\
-  *Renwick, NSW, 2575*
+  ***Renwick Community Centre***\
+  ***Cnr Renwick Drive & Langley Avenue***\
+  ***Renwick, NSW, 2575***
 about: >-
   ##
-  [](https://www.google.com/maps/place/Landcom/@-34.4505546,150.4714256,17z/data=!4m5!3m4!1s0x6b13a3c1769eb9a5:0xccb7f5cc3f522d1a!8m2!3d-34.4535166!4d150.4708151)About
-  Highlife Church
+  [](https://www.google.com/maps/place/Landcom/@-34.4505546,150.4714256,17z/data=!4m5!3m4!1s0x6b13a3c1769eb9a5:0xccb7f5cc3f522d1a!8m2!3d-34.4535166!4d150.4708151)Our
+  Story
 
 
-  We are an Independent Pentecostal Church. The presence of the Holy Spirit is powerful, praise and worship is inspiring, and the messages are challenging and equipping. Our Sunday services are held at Renwick Community Centre every week at 9.30am starting on Sunday 30 January 2022.   We really look forward to seeing you soon, but in the meantime if you require further information please let us know using the contact details below.
+  Highlife Church was established in 2016.  God's desire is that every believer is called to a higher purpose in Him.  Revelation 4:1 Then suddenly, after I wrote down these messages, I saw a portal open into the heavenly realm, and the same trumpet-voice I heard speaking with me at the beginning\[a] said, “Ascend into this realm! I want to reveal to you what must happen after this.”\
+
+  \
+
+  We are passionate about the local Church in our community, and see the love of God touch every person.  Our desire is to see people set free by the power of God and the promises of His word, to bring healing, wholeness and victory.  The church is a place of hope, faith and worship where God is the centre of every life.  We believe His word is true for living sucessfully everyday in all circumstances.
 
 
-  ### Who We Are
+  We love God's presence and opur hope is that every believer will personally experience the powerful presence of the Holy Spirit to transform lives.
 
 
-  A group of believers who are passionate about Jesus and seeing His Kingdom established on earth. 
+  ## Our Pastors
 
 
-  ### Our Mission
+  Tim and Angela have been married for over 33 years and have always been dedicated in serving the local church and caring for people.  Tim has a powerful testimony of Gods redemptive power and his preaching is encouraging and empowering.  Angela is passionate in caring for people and in praying for the sick to be healed.  She has been witness to many miracles of Gods healing power.
 
 
-  To build a family of hope filled believers, who experience the love and presence of Jesus on a personal level.\
-
-  We aim to fulfill the Great Commission by empowering believers to impact our community and beyond.
+  ## Our Worship
 
 
-  ### Core Beliefs
+  Our brother and sister team of Josh and Georgia having been involved in worship for many years, are gifted musicians and worship leaders.  We believe that heartfelt worship brings us into the presence of God.  Psalm 100:4 "You can pass through his open gates with the password of praise.  Come right into his presence with thanksgiving.  Come bring your thank offering to him and affectionately bless his beautiful name!"
 
 
-  There is only one true God who is the Eternal King, Creator and Redeemer.\
+  ## Prayer Ministry
 
-  God is one being in three persons: God the Father, God the Son, and God the Holy Spirit.\
 
-  The Bible is the inspired and only infallible and authoritative Word of God.\
-
-  Salvation, through Jesus, frees us from the power of sin.
+  Details to follow.  Contact us for more information.
 contact: |-
   ### Contact
 
