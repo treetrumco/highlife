@@ -40,6 +40,9 @@ about: >-
   ## Our Pastors
 
 
+  ![](../../static/images/tim-and-ange.jpg)
+
+
   Tim and Angela have been married for over 33 years and have always been dedicated in serving the local church and caring for people.  Tim has a powerful testimony of Gods redemptive power and his preaching is encouraging and empowering.  Angela is passionate in caring for people and in praying for the sick to be healed.  She has been witness to many miracles of Gods healing power.
 
 
