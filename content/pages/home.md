@@ -54,7 +54,7 @@ about: >-
 
   Details to follow.  Contact us for more information.
 contact: |-
-  ### Contact
+  # Contact
 
   *You can contact us directly by email at*\
   *[admin@highlifechurch.com.au](mailto:admin@highlifechurch.com.au)*
