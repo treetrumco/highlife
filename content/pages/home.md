@@ -37,7 +37,7 @@ about: >-
   We love God's presence and our hope is that every believer will personally experience the powerful presence of the Holy Spirit to transform lives.
 
 
-  ## Our Pastors
+  ## Pastors
 
 
   ![](../../static/images/tim-and-ange.jpg)
@@ -46,7 +46,7 @@ about: >-
   Tim and Angela have been married for over 33 years and have always been dedicated in serving the local church and caring for people.  Tim has a powerful testimony of Gods redemptive power and his preaching is encouraging and empowering.  Angela is passionate in caring for people and in praying for the sick to be healed.  She has been witness to many miracles of Gods healing power.
 
 
-  ## Our Worship
+  ## Worship
 
 
   Our brother and sister team, Josh and Georgia have been involved in worship for many years, and are gifted musicians and worship leaders.  We believe that heartfelt worship brings us into the presence of God.  *Psalm 100:4 "You can pass through his open gates with the password of praise.  Come right into his presence with thanksgiving.  Come bring your thank offering to him and affectionately bless his beautiful name!"*
