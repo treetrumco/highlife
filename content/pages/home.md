@@ -33,7 +33,7 @@ about: >-
   Story
 
 
-  Highlife Church was established in 2016.  God's desire is that every believer is called to a higher purpose in Him.  Revelation 4:1 Then suddenly, after I wrote down these messages, I saw a portal open into the heavenly realm, and the same trumpet-voice I heard speaking with me at the beginning\[a] said, “Ascend into this realm! I want to reveal to you what must happen after this.”\
+  Highlife Church was established in 2016.  God's desire is that every believer is called to a higher purpose in Him.  *Revelation 4:1 Then suddenly, after I wrote down these messages, I saw a portal open into the heavenly realm, and the same trumpet-voice I heard speaking with me at the beginning\[a] said, “Ascend into this realm! I want to reveal to you what must happen after this.”*\
 
   \
 
@@ -52,7 +52,7 @@ about: >-
   ## Our Worship
 
 
-  Our brother and sister team of Josh and Georgia having been involved in worship for many years, are gifted musicians and worship leaders.  We believe that heartfelt worship brings us into the presence of God.  Psalm 100:4 "You can pass through his open gates with the password of praise.  Come right into his presence with thanksgiving.  Come bring your thank offering to him and affectionately bless his beautiful name!"
+  Our brother and sister team of Josh and Georgia having been involved in worship for many years, are gifted musicians and worship leaders.  We believe that heartfelt worship brings us into the presence of God.  *Psalm 100:4 "You can pass through his open gates with the password of praise.  Come right into his presence with thanksgiving.  Come bring your thank offering to him and affectionately bless his beautiful name!"*
 
 
   ## Prayer Ministry
