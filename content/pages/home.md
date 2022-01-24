@@ -47,7 +47,7 @@ about: >-
   ## Worship
 
 
-  ![](https://i.imgur.com/DQkAH9s.jpg)
+  ![](https://i.imgur.com/DQkAH9s.jpeg)
 
   ![](https://i.imgur.com/oHDin2E.jpg)
 
