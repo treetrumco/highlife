@@ -49,6 +49,8 @@ about: >-
 
   ![](https://i.imgur.com/DQkAH9s.jpg)
 
+  ![](https://i.imgur.com/oHDin2E.jpg)
+
 
   Our brother and sister team, Josh and Georgia have been involved in worship for many years, and are gifted musicians and worship leaders.  We believe that heartfelt worship brings us into the presence of God.  *Psalm 100:4 "You can pass through his open gates with the password of praise.  Come right into his presence with thanksgiving.  Come bring your thank offering to him and affectionately bless his beautiful name!"*
 
