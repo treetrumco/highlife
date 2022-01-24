@@ -38,13 +38,13 @@ about: >-
   ## Pastors
 
 
-  ![](https://i.imgur.com/tTjDE5r.jpg)
-
-
   Tim and Angela have been married for over 33 years and have always been dedicated in serving the local church and caring for people.  Tim has a powerful testimony of God's redemptive power and his preaching is encouraging and empowering.  Angela is passionate in caring for people and in praying for healing.  She has been witness to many miracles of God's healing power.
 
 
   ## Worship
+
+
+  ![](https://i.imgur.com/DQkAH9s.jpg)
 
 
   Our brother and sister team, Josh and Georgia have been involved in worship for many years, and are gifted musicians and worship leaders.  We believe that heartfelt worship brings us into the presence of God.  *Psalm 100:4 "You can pass through his open gates with the password of praise.  Come right into his presence with thanksgiving.  Come bring your thank offering to him and affectionately bless his beautiful name!"*
