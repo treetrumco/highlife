@@ -15,7 +15,7 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   lorem porta.
 header: |-
   *We are excited to announce that our first service at our new venue, the* \
-  *brand new Renwick Community Centre, is on Sunday 30 January 2022.*  \
+  *brand new Renwick Community Centre, is on Sunday 6 February 2022.*  \
   *We would love to see you there at 9.30am!*
 
   ***Renwick Community Centre***\
