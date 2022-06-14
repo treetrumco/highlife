@@ -13,13 +13,15 @@ headerContent: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
   pellentesque ac, condimentum id ante. Aliquam tincidunt dolor quis felis
   interdum imperdiet. In laoreet lorem dignissim quam condimentum, et posuere
   lorem porta.
-header: |-
-  *We are excited to announce that our first service at our new venue, the* \
-  *brand new Renwick Community Centre, is on Sunday 6 February 2022.*  \
-  *We would love to see you there at 9.30am!*
+header: >-
+  *We meet every Sunday at Renwick Community Centre, we would love to see you
+  there at 9.30am!*
+
 
   ***Renwick Community Centre***\
+
   ***Cnr Renwick Drive & Langley Avenue***\
+
   ***Renwick, NSW, 2575***
 about: >-
   ## Our Story
@@ -64,11 +66,17 @@ about: >-
   Elaine has been involved in prayer ministry for over 30 years and is our prayer minister.  We have a passion for the restoration of the christian family, to train and equip individuals with bibical keys to help others.  Elaine has witnessed miracles and transformation in the lives of others, individually and in familes, as hearts are healed from life's hurts.  *Luke 4:18 "The Spirit of the Lord is upon me, for he has anointed me to bring Good News to the poor.  He has sent me to proclaim that captives will be released, that the blind will see, that the oppressed will be set free."*\
 
   Please contact us for further information.
-contact: |-
-  # Contact
+contact: >-
+  # Contact & Podcasts
+
 
   *You can contact us directly by email at*\
+
   *[admin@highlifechurch.com.au](mailto:admin@highlifechurch.com.au)*
+
+
+  *Download and listen to our weekly messages by [clicking here](https://www.podbean.com/media/share/pb-p55as-124c004)*
+
 
   *[Or visit our facebook page](https://www.facebook.com/highlifeCh)*
 ---
