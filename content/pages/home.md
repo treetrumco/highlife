@@ -23,6 +23,9 @@ header: >-
   ***Cnr Renwick Drive & Langley Avenue***\
 
   ***Renwick, NSW, 2575***
+
+
+  ![](../../static/images/christmas-flyer-crop.jpeg)
 about: >-
   ## Our Story
 
