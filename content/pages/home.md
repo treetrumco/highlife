@@ -24,7 +24,7 @@ header: >-
 
   ***Renwick, NSW, 2575***
 about: >-
-  ![](../../static/images/christmas-flyer-crop.jpeg)
+  ![](https://i.imgur.com/HiyovHd.jpg)
 
 
   ## Our Story
