@@ -42,4 +42,8 @@ export const Container = styled.div`
     p {
         width: auto !important;
     }
+
+    img {
+        max-width: 100%;
+    }
 `;
