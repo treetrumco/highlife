@@ -23,9 +23,11 @@ header: >-
   ***Cnr Renwick Drive & Langley Avenue***\
 
   ***Renwick, NSW, 2575***
-about: >-
-  ![](https://i.imgur.com/HiyovHd.jpg)
 
+
+  > **Please note, this Sunday 8 January 2023, we will be having a church morning tea in the park.  We would love to see you at Makin Reserve, corner of Old Hume Hwy and Jellore St, Berrima at 9.30am!**
+about: >-
+  
 
   ## Our Story
 
