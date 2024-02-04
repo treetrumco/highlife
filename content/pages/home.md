@@ -18,19 +18,6 @@ header: >-
   there at 9.30am!*
 
 
-  *Christmas/New Year Services*\
-
-  *Sunday 17 December - Carols Service 9.30am*\
-
-  *Sunday 24 December - Sunday Service 9.30am*\
-
-  *Sunday 31 December - No Service*\
-
-  *Sunday 7 January - No Service*\
-
-  *Sunday 14 January - Sunday Service 9.30am*
-
-
   ***Renwick Community Centre***\
 
   ***Cnr Renwick Drive & Langley Avenue***\
