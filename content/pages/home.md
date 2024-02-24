@@ -23,6 +23,15 @@ header: >-
   ***Cnr Renwick Drive & Langley Avenue***\
 
   ***Renwick, NSW, 2575***
+
+
+  ***On-line giving account details***\
+
+  *Highlife Church Inc*\
+
+  *BSB: 633000* \
+
+  *A/C: 200101293*
 about: >-
   ## Our Story
 
