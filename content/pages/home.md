@@ -29,7 +29,7 @@ header: >-
 
   *Easter Communion and Dinner Meeting*\
 
-  *6pm Thursday 28 March 2024*\
+  *6.30pm Thursday 28 March 2024*\
 
   *Renwick Community Centre*
 
