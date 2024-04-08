@@ -25,22 +25,6 @@ header: >-
   ***Renwick, NSW, 2575***
 
 
-  ***Easter Weekend Services***\
-
-  *Easter Communion and Dinner Meeting*\
-
-  *6.30pm Thursday 28 March 2024*\
-
-  *Renwick Community Centre*
-
-
-  *Easter Sunday Service*\
-
-  *9.30am Sunday 31 March 2024*\
-
-  *Renwick Community Centre*
-
-
   ***On-line giving account details***\
 
   *Highlife Church Inc*\
