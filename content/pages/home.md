@@ -25,6 +25,15 @@ header: >-
   ***Renwick, NSW, 2575***
 
 
+  ***Easter Services and Meertings***\
+
+  ***Thursday 17 April** - Dinner and Communion time at the church - 6.30pm*\
+
+  ***Good Friday 18 April** - No Service*\
+
+  ***Sunday 20 April** - Ressurection Sunday Service - 9.30am*
+
+
   ***On-line giving account details***\
 
   *Highlife Church Inc*\
