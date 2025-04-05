@@ -25,7 +25,7 @@ header: >-
   ***Renwick, NSW, 2575***
 
 
-  ***Easter Services and Meertings***\
+  ***Easter Services and Meetings 2025***\
 
   ***Thursday 17 April** - Dinner and Communion time at the church - 6.30pm*\
 
