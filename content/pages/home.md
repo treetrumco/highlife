@@ -25,13 +25,7 @@ header: >-
   ***Renwick, NSW, 2575***
 
 
-  ***Easter Services and Meetings 2025***\
-
-  ***Thursday 17 April** - Dinner and Communion time at the church - 6.30pm*\
-
-  ***Good Friday 18 April** - No Service*\
-
-  ***Sunday 20 April** - Ressurection Sunday Service - 9.30am*
+  <iframe height="150" width="100%" style="border: none" scrolling="no" data-name="pb-iframe-player" referrerpolicy="no-referrer-when-downgrade" src="https://www.podbean.com/live-player/?channel_id=bzq8gc2jI7p" allowfullscreen=""></iframe>
 
 
   ***On-line giving account details***\
