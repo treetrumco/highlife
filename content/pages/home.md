@@ -25,6 +25,9 @@ header: >-
   ***Renwick, NSW, 2575***
 
 
+  ***If you can't join us in person, click on the following link to listen live to our services.  Recordings of previous messages can be found at the bottom of the page.***
+
+
   <iframe height="150" width="100%" style="border: none" scrolling="no" data-name="pb-iframe-player" referrerpolicy="no-referrer-when-downgrade" src="https://www.podbean.com/live-player/?channel_id=bzq8gc2jI7p" allowfullscreen=""></iframe>
 
 
