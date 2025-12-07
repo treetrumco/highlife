@@ -40,7 +40,7 @@ header: >-
   *A/C: 200101293*
 
 
-  **Church Calendar for December 2025And January 2026**\
+  **Church Calendar for December 2025 and January 2026**\
 
   \
 
