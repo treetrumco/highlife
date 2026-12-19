@@ -39,34 +39,6 @@ header: >-
 
   *A/C: 200101293*
 
-
-  **Church Calendar for December 2025 and January 2026**\
-
-  \
-
-  Sunday 7th December Carols Service 9.30am“The Glory of Heaven”\
-
-  Sunday 14th December - Sunday Service 9.30am\
-
-  Sunday 21st December - Sunday Service 9.30am\
-
-  Thursday 25th December - No Church\
-
-  Sunday 28th December - No Church\
-
-  Sunday 4th January - No Church\
-
-  Sunday 11th January - Sunday Service 9.30am\
-
-  Sunday 18th January - Sunday Service 9.30am\
-
-  Sunday 25th January - Sunday Service 9.30am\
-
-  Sunday 1 February - Water Baptism Service\
-
-  \
-
-  Our midweek meetings will also resume in February
 about: >-
   ## Our Story
 
