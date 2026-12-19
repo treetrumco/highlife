@@ -1,0 +1,4 @@
+# The live Netlify project still uses Gatsby settings.
+[context.deploy-preview]
+command = "pnpm build"
+publish = "dist"
