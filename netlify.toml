@@ -2,3 +2,6 @@
 [context.deploy-preview]
 command = "pnpm build"
 publish = "dist"
+
+[context.deploy-preview.environment]
+NETLIFY_SKIP_GATSBY_BUILD_PLUGIN = "true"
