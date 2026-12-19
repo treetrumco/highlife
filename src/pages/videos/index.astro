@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import styles from "./Videos.module.css";
+const videos = (await getCollection("videos")).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<Layout title="Video archive | Highlife Church">
+    <main class={styles.archive}>
+        <a href="/">Highlife Church</a>
+        <h1>Video archive</h1>
+        <ul>
+            {videos.map((video) => (
+                <li>
+                    <a href={`/videos/${video.id}`}>{video.data.title}</a>
+                </li>
+            ))}
+        </ul>
+    </main>
+</Layout>

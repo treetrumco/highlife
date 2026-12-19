@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "highlife",
+  "account_id": "c4acf63834534ca31bb104ee9dd81e9d",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./dist",
+}

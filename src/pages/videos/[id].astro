@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import styles from "./Videos.module.css";
+export async function getStaticPaths() {
+    const entries = await getCollection("videos");
+    return entries.map((video) => ({ params: { id: video.id }, props: { video } }));
+}
+const { video } = Astro.props;
+const { Content } = await render(video);
+---
+
+<Layout title={video.data.title + " | Highlife Church"}>
+    <main class={styles.archive}>
+        <a href="/videos">Video archive</a>
+        <h1>{video.data.title}</h1>
+        <Content />
+    </main>
+</Layout>

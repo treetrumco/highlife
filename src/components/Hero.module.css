@@ -1,0 +1,312 @@
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.hero :global(.wrap) {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+.hero nav {
+    margin-bottom: auto;
+    padding-bottom: 28px;
+}
+.landscape,
+.landscape video,
+.landscape::after,
+.facets {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.landscape {
+    z-index: -1;
+    overflow: hidden;
+    background: #142d40;
+}
+.landscape video {
+    object-fit: cover;
+    object-position: 61% 37%;
+}
+.landscape::after {
+    content: "";
+    background:
+        linear-gradient(
+            180deg,
+            #071b30d4,
+            #0b1e328f 15%,
+            transparent 29%,
+            #112e4052 49%,
+            #051d30e8 94%
+        ),
+        linear-gradient(100deg, #09233870, transparent 68%);
+}
+.facets {
+    opacity: 0.22;
+}
+.motion {
+    display: none;
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    border: 1px solid #ffffff75;
+    background: #112d3e50;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+}
+.motion:hover {
+    background: #132e3e;
+}
+.motion::before {
+    content: "";
+    width: 3px;
+    height: 10px;
+    border-inline: 2px solid;
+}
+.motion[aria-label^="Play"]::before {
+    width: 0;
+    height: 0;
+    border: 5px solid transparent;
+    border-left: 8px solid white;
+    border-right: 0;
+    margin-left: 2px;
+}
+.motion:not([hidden]) {
+    display: flex;
+}
+.hero nav,
+.hero nav div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.hero nav {
+    padding-top: clamp(22px, 3vw, 42px);
+}
+.hero nav div {
+    gap: clamp(18px, 3.2vw, 46px);
+}
+.hero nav a {
+    display: block;
+    font-size: clamp(13px, 1.05vw, 15px);
+    font-weight: 550;
+    text-decoration: none;
+}
+.hero nav a:hover {
+    text-decoration: underline;
+}
+.hero nav a::first-letter {
+    text-transform: uppercase;
+}
+.hero nav img {
+    display: block;
+    width: clamp(103px, 10.6vw, 142px);
+}
+.hero h1 {
+    line-height: 0;
+}
+.purpose {
+    font-size: clamp(33px, 4.1vw, 58px);
+    font-weight: 570;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    margin: 60px 0 clamp(30px, 4vw, 56px);
+}
+.purpose span {
+    display: inline-block;
+}
+.info {
+    display: grid;
+    grid-template-columns: 1.08fr 1.42fr 1fr;
+    gap: 4%;
+    align-items: start;
+    border-top: 1px solid #ffffff65;
+    padding: clamp(22px, 2.5vw, 36px) 0 clamp(46px, 5vw, 74px);
+    font-size: clamp(13px, 1.08vw, 15px);
+    line-height: 1.55;
+    color: #ecf3f5;
+}
+.info h2 {
+    font-size: 1em;
+    font-weight: 480;
+    line-height: 1.5;
+    color: #cee1e8;
+    margin-bottom: 6px;
+}
+.info strong {
+    display: block;
+    font-size: clamp(15px, 1.36vw, 19px);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: white;
+    margin-bottom: 6px;
+}
+.info a {
+    color: white;
+    text-decoration: none;
+}
+.info a:hover {
+    text-decoration: underline;
+}
+.info p {
+    text-wrap: balance;
+}
+.info dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 1em;
+    font-variant-numeric: tabular-nums;
+}
+.info dd {
+    margin: 0;
+}
+@media (max-width: 760px) {
+    .info {
+        grid-template-columns: 1fr 1.55fr 1fr;
+        gap: 3%;
+    }
+}
+@media (max-width: 620px) {
+    .hero nav img {
+        width: 80px;
+    }
+    .hero nav div {
+        gap: 14px;
+    }
+    .hero nav a {
+        font-size: 12px;
+    }
+    .landscape video {
+        object-position: 66% 40%;
+    }
+    .facets {
+        width: 145%;
+        left: -45%;
+    }
+    .landscape::after {
+        background:
+            linear-gradient(
+                0deg,
+                #071d2aef,
+                #0e233661 55%,
+                #0b223327 72%,
+                #0b2233ab 88%,
+                #0b2233cd
+            ),
+            radial-gradient(ellipse 90% 22% at 36% 41%, #081e33a8, transparent);
+    }
+    .motion {
+        right: 9px;
+        bottom: 8px;
+        width: 28px;
+        height: 28px;
+    }
+    .purpose {
+        font-size: clamp(29px, 8vw, 40px);
+        max-width: 13ch;
+        text-wrap: balance;
+        margin-top: 56px;
+    }
+    .info {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 0 max(46px, env(safe-area-inset-bottom));
+    }
+    .info section {
+        display: grid;
+        grid-template-columns: 31% 1fr;
+        column-gap: 4%;
+        align-items: baseline;
+    }
+    .info h2,
+    .info strong {
+        margin: 0;
+    }
+    .info p,
+    .info dl {
+        grid-column: 2;
+        margin-top: 4px;
+    }
+}
+@media (max-width: 410px) {
+    .hero nav div {
+        gap: 12px;
+    }
+    .hero nav img {
+        width: 70px;
+    }
+    .hero nav a {
+        font-size: 12px;
+    }
+    .hero nav a span {
+        display: none;
+    }
+    .info section {
+        grid-template-columns: 30% 1fr;
+        column-gap: 3%;
+    }
+    .info h2 {
+        font-size: 12px;
+    }
+    .info strong {
+        font-size: 14px;
+    }
+}
+@media (max-width: 355px) {
+    .hero nav div {
+        gap: 9px;
+    }
+    .hero nav a {
+        font-size: 11px;
+    }
+    .hero nav img {
+        width: 59px;
+    }
+    .info {
+        gap: 13px;
+        font-size: 12px;
+    }
+}
+@media (max-height: 510px) and (min-width: 621px) {
+    .hero nav {
+        padding-top: 14px;
+    }
+    .hero nav img {
+        width: 65px;
+    }
+    .purpose {
+        margin: 24px 0 16px;
+        font-size: 34px;
+    }
+    .info {
+        padding: 16px 0 28px;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .purpose span {
+        animation: arrive 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.22s backwards;
+    }
+    .purpose span + span {
+        animation-delay: 0.4s;
+    }
+    @keyframes arrive {
+        from {
+            opacity: 0;
+            transform: translateY(0.44em);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}

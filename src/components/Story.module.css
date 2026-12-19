@@ -1,0 +1,44 @@
+.story {
+    padding: var(--space) 0;
+    display: grid;
+    grid-template-columns: 51% 38%;
+    justify-content: space-between;
+    align-items: center;
+    color: #29434b;
+}
+.story h2 {
+    color: #142f3d;
+}
+.story blockquote {
+    font-size: clamp(18px, 1.79vw, 24px);
+    letter-spacing: -0.034em;
+    margin: 0;
+    font-weight: 470;
+    line-height: 1.38;
+}
+.story blockquote:before {
+    content: "“";
+    display: block;
+    font-weight: 600;
+    font-size: 4em;
+    line-height: 0.64;
+    letter-spacing: -0.08em;
+    height: 0.47em;
+    margin-left: -0.045em;
+    color: #00a57e;
+}
+.story cite {
+    margin-top: 18px;
+}
+.story a {
+    color: var(--green);
+    font-weight: 580;
+}
+@media (max-width: 620px) {
+    .story {
+        display: block;
+    }
+    .story blockquote {
+        margin: 45px 0 0;
+    }
+}

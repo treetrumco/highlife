@@ -1,0 +1,66 @@
+.contactRow,
+.credits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.footer :global(.wrap) {
+    font-size: clamp(14px, 1.16vw, 16px);
+}
+.contactRow {
+    padding: clamp(30px, 4vw, 52px) 0;
+}
+.contactRow img {
+    width: clamp(76px, 7.2vw, 96px);
+    display: block;
+}
+.contactRow address {
+    display: flex;
+    align-items: center;
+    gap: clamp(26px, 4vw, 58px);
+    font-style: normal;
+}
+.footer a {
+    text-decoration: none;
+}
+@media (min-width: 621px) {
+    .credits small span::before {
+        content: " · ";
+    }
+}
+.footer a:hover {
+    text-decoration: underline;
+}
+.credits {
+    border-top: 1px solid #ffffff36;
+    padding: 20px 0 24px;
+    color: #c5d3d9;
+    font-size: 13px;
+    gap: 16px;
+}
+.credits small {
+    font-size: inherit;
+}
+@media (max-width: 620px) {
+    .footer :global(.wrap) {
+        font-size: clamp(12px, 3.55vw, 14px);
+    }
+    .contactRow img {
+        width: clamp(55px, 17vw, 76px);
+    }
+    .contactRow address {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+    }
+    .credits {
+        font-size: 12px;
+        padding: 16px 0 20px;
+    }
+    .credits small span {
+        display: block;
+    }
+    .credits a {
+        white-space: nowrap;
+    }
+}

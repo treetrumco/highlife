@@ -1,0 +1,33 @@
+---
+import "@/styles/global.css";
+interface Props {
+    title?: string;
+}
+const { title = "Highlife Church | Renwick, Southern Highlands" } = Astro.props;
+const path = Astro.url.pathname.replace(/(?:index)?\.html$/, "");
+---
+
+<!doctype html>
+<html lang="en-AU">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta
+            name="description"
+            content="Join Highlife Church on Sundays at 9.30 am at Renwick Community Centre in the Southern Highlands of NSW."
+        />
+        <link rel="canonical" href={new URL(path, Astro.site)} />
+        <link rel="icon" href="/favicon.png" />
+        <link
+            rel="preload"
+            as="font"
+            href="/fonts/dm.woff2"
+            type="font/woff2"
+            crossorigin="anonymous"
+        />
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>

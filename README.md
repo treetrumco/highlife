@@ -1,49 +1,36 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/015fa632-4655-4bfd-95b1-b1a85b5f3d81/deploy-status)](https://app.netlify.com/sites/highlifechurch/deploys)
+# Highlife Church
 
-# Highlife Church (Static, Gatsby/Netlify)
+The website for [Highlife Church](https://highlifechurch.com.au) in Renwick, NSW. Astro generates static HTML for the homepage and the original video archive.
 
-Port to Gatsby of the Highlife Church website
+## Development
 
-## 🏃 Running
+Use Node 26 and the pnpm version pinned in `package.json`.
 
-To simply get the dev site up and running, do the following:
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm format
+pnpm lint
+pnpm format:check
+pnpm check
+pnpm build
+pnpm preview
+```
 
-1. Install node modules:
+The preview command serves the last build through Wrangler Pages.
 
-    ```
-    npm install
-    ```
+## Content
 
-2. Run the dev server:
+Edit the homepage in `src/components`. Each component owns its CSS module. Shared type, colour and spacing rules live in `src/styles/global.css`. The time, address and bank details are in `Hero.astro`.
 
-    ```
-    npm run start
-    ```
+The podcast player refreshes the latest three messages from Podbean in the browser. If the feed is unavailable it keeps the entries in `src/data/episodes.json`. The existing filenames in `content/videos` define the archive URLs.
 
-## 🌏 NetlifyCMS locally
+The video is a silent loop with a still poster and reduced-motion support. Footage credits and the DM Sans licence ship with the site in `public`.
 
-You can optionally run the NetlifyCMS (CMS used to edit content for this site) locally on your computer. This allows you to make bulk changes and experiment without cluttering your git history with a commit for every change.
+## Cloudflare Pages
 
-To run NetlifyCMS locally:
+The deployment workflow uses Wrangler Direct Upload. Provision a Pages project named `highlife` with production branch `master` in the account configured in `wrangler.jsonc`. Grant the repository access to the shared Infisical action and a `CLOUDFLARE_API_TOKEN` with Pages edit permission.
 
-1. Start the NetlifyCMS proxy server on your local machine
+Pushes to `master` publish production. Run the Deploy workflow on another branch for a preview. Set the repository variable `PAGES_PREVIEWS=true` to enable public previews for same-repository pull requests. CI checks pull requests independently of deployments.
 
-    ```shell
-    npx netlify-cms-proxy-server
-    ```
-
-2. Change `static/admin/config.yml` to have the following value:
-    ```yml
-    local_backend: true
-    ```
-3. Finally, start the dev server as normal:
-
-    ```
-    npm run start
-    ```
-
-4. You will now be able to access NetlifyCMS by navigating your local server to `/admin`
-
-## 🚀 Deploying
-
-Deployments are completely handled by netlify - to push to production server, simply commit into the master branch.
+Before cutover, reconcile edits to the Gatsby homepage on `master` since the migration branched. The existing Netlify CMS writes to the old content files. Switch the domain only after checking the Pages deployment.
