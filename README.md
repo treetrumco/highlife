@@ -29,8 +29,8 @@ The video is a silent loop with a still poster and reduced-motion support. Foota
 
 ## Cloudflare Pages
 
-The deployment workflow uses Wrangler Direct Upload. Provision a Pages project named `highlife` with production branch `master` in the account configured in `wrangler.jsonc`. Grant the repository access to the shared Infisical action and a `CLOUDFLARE_API_TOKEN` with Pages edit permission.
+The [Cloudflare configuration](https://github.com/treetrumco/cloudflare/blob/main/pages.tf) connects the `highlife` Pages project directly to GitHub. Cloudflare runs `pnpm build` and publishes `dist`. The project pins pnpm in both build environments. Update that setting alongside `packageManager` when upgrading pnpm.
 
-Pushes to `master` publish production. Run the Deploy workflow on another branch for a preview. Set the repository variable `PAGES_PREVIEWS=true` to enable public previews for same-repository pull requests. CI checks pull requests independently of deployments.
+Each push to a branch other than `master` gets a public preview. Cloudflare posts the preview link on same-repository pull requests. Pushes to `master` update the production Pages deployment. GitHub Actions runs the PR checks independently and needs no Cloudflare token.
 
 Before cutover, reconcile edits to the Gatsby homepage on `master` since the migration branched. The existing Netlify CMS writes to the old content files. Switch the domain only after checking the Pages deployment.
