@@ -1,0 +1,4 @@
+# Gatsby 2 / webpack 4 needs Node 18 + legacy OpenSSL (MD4 hashing)
+[build.environment]
+  NODE_VERSION = "18"
+  NODE_OPTIONS = "--openssl-legacy-provider"
