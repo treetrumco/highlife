@@ -1,66 +1,61 @@
-.contactRow,
-.credits {
-    display: flex;
-    align-items: center;
+/* Mirrors the Podcasts grid so columns line up */
+.grid {
+    display: grid;
+    grid-template-columns: 34% 58%;
     justify-content: space-between;
+    align-items: start;
+    padding: 56px 0;
 }
-.footer :global(.wrap) {
-    font-size: clamp(14px, 1.16vw, 16px);
-}
-.contactRow {
-    padding: clamp(30px, 4vw, 52px) 0;
-}
-.contactRow img {
-    width: clamp(76px, 7.2vw, 96px);
+.grid img {
+    width: 88px;
     display: block;
 }
-.contactRow address {
+.details dl {
     display: flex;
-    align-items: center;
-    gap: clamp(26px, 4vw, 58px);
-    font-style: normal;
+    flex-wrap: wrap;
+    gap: 20px 56px;
+    margin: 0;
+}
+.details dt {
+    color: #8fa9b5;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.details dd {
+    margin: 0;
+    font-weight: 560;
 }
 .footer a {
     text-decoration: none;
 }
-@media (min-width: 621px) {
-    .credits small span::before {
-        content: " · ";
-    }
-}
 .footer a:hover {
     text-decoration: underline;
 }
-.credits {
-    border-top: 1px solid #ffffff36;
-    padding: 20px 0 24px;
-    color: #c5d3d9;
+.details small {
+    display: block;
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid #ffffff24;
+    color: #8fa9b5;
     font-size: 13px;
-    gap: 16px;
-}
-.credits small {
-    font-size: inherit;
 }
 @media (max-width: 620px) {
-    .footer :global(.wrap) {
-        font-size: clamp(12px, 3.55vw, 14px);
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 0;
     }
-    .contactRow img {
-        width: clamp(55px, 17vw, 76px);
+    .grid img {
+        width: 64px;
     }
-    .contactRow address {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 6px;
+}
+@media (min-width: 621px) {
+    .details {
+        text-align: right;
     }
-    .credits {
-        font-size: 12px;
-        padding: 16px 0 20px;
-    }
-    .credits small span {
-        display: block;
-    }
-    .credits a {
-        white-space: nowrap;
+    .details dl {
+        justify-content: flex-end;
     }
 }

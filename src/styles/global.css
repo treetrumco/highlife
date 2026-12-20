@@ -11,7 +11,7 @@ body {
     margin: 0;
     background: #fcfbf7;
     font:
-        430 clamp(14px, 1.16vw, 16px)/1.65 DM,
+        430 16px/1.65 DM,
         sans-serif;
     letter-spacing: -0.012em;
     color: #183340;
@@ -19,7 +19,7 @@ body {
     --purple: #874677;
     --blue: #156280;
     --line: #c9d3d0;
-    --space: clamp(42px, 6.6vw, 86px);
+    --space: 88px;
 }
 .wrap {
     width: min(86%, 1080px);
@@ -54,7 +54,7 @@ footer a:hover {
     color: #aeeede;
 }
 main h2 {
-    font-size: clamp(28px, 2.9vw, 39px);
+    font-size: 36px;
     line-height: 1.14;
     font-weight: 580;
     letter-spacing: -0.048em;
@@ -79,6 +79,13 @@ cite {
 @media (max-width: 760px) {
     .wrap {
         width: 88%;
+    }
+    body {
+        font-size: 15px;
+        --space: 56px;
+    }
+    main h2 {
+        font-size: 30px;
     }
 }
 @media (prefers-reduced-motion: no-preference) {

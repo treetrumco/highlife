@@ -10,7 +10,7 @@
     color: #142f3d;
 }
 .story blockquote {
-    font-size: clamp(18px, 1.79vw, 24px);
+    font-size: 22px;
     letter-spacing: -0.034em;
     margin: 0;
     font-weight: 470;
@@ -40,5 +40,6 @@
     }
     .story blockquote {
         margin: 45px 0 0;
+        font-size: 19px;
     }
 }

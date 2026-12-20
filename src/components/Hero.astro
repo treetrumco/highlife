@@ -1,17 +1,12 @@
 ---
 import styles from "./Hero.module.css";
+import Icon from "./Icon.astro";
 ---
 
 <header class={styles.hero} id="top">
     <div class={styles.landscape} aria-hidden="true">
-        <video
-            muted
-            playsinline
-            loop
-            preload="none"
-            poster="/poster.jpg"
-            data-src="/highlife.mp4"
-        ></video>
+        <video muted playsinline loop preload="none" data-src="/highlife.mp4"></video>
+        <img src="/poster.jpg" width="1600" height="900" alt="" fetchpriority="high" />
         <svg class={styles.facets} viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice">
             <path fill="#28bee1" d="M840 600 1165 8 1490 600Z" />
             <path fill="#28bee1" d="M1165 8V600H1490Z" />
@@ -41,7 +36,6 @@ import styles from "./Hero.module.css";
                     <span>Our </span>team
                 </a>
                 <a href="#podcasts">Podcasts</a>
-                <a href="#contact">Contact</a>
             </div>
         </nav>
         <p class={styles.purpose}>
@@ -59,7 +53,8 @@ import styles from "./Hero.module.css";
                         aria-label="Get directions to Renwick Community Centre"
                         href="https://www.google.com/maps/search/?api=1&amp;query=Renwick+Community+Centre+NSW"
                     >
-                        Renwick Community Centre&nbsp;↗
+                        Renwick Community Centre&nbsp;
+                        <Icon name="arrow-up-right" />
                     </a>
                 </strong>
                 <p>
@@ -105,9 +100,18 @@ import styles from "./Hero.module.css";
         Boolean(
             (navigator as Navigator & { connection?: { saveData: boolean } }).connection?.saveData,
         );
+    function revealFilm() {
+        if (!film.error) film.toggleAttribute("data-ready", true);
+    }
+    if (typeof film.requestVideoFrameCallback === "function") {
+        film.requestVideoFrameCallback(revealFilm);
+    } else {
+        film.addEventListener("playing", () => requestAnimationFrame(revealFilm), { once: true });
+    }
     film.addEventListener("play", syncMotion);
     film.addEventListener("pause", syncMotion);
     film.addEventListener("error", () => {
+        film.removeAttribute("data-ready");
         motion.hidden = true;
     });
     motion.addEventListener("click", () => {

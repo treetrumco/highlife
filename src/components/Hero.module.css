@@ -14,7 +14,7 @@
     padding-bottom: 28px;
 }
 .landscape,
-.landscape video,
+.landscape :is(video, img),
 .landscape::after,
 .facets {
     position: absolute;
@@ -27,9 +27,17 @@
     overflow: hidden;
     background: #142d40;
 }
-.landscape video {
+.landscape :is(video, img) {
     object-fit: cover;
     object-position: 61% 37%;
+}
+.landscape video[data-ready] + img {
+    opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .landscape video[data-ready] + img {
+        transition: opacity 320ms ease-out;
+    }
 }
 .landscape::after {
     content: "";
@@ -67,16 +75,14 @@
 }
 .motion::before {
     content: "";
-    width: 3px;
-    height: 10px;
-    border-inline: 2px solid;
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Crect x='14' y='4' width='4' height='16' rx='1'/%3E%3Crect x='6' y='4' width='4' height='16' rx='1'/%3E%3C/svg%3E")
+        center / contain no-repeat;
 }
 .motion[aria-label^="Play"]::before {
-    width: 0;
-    height: 0;
-    border: 5px solid transparent;
-    border-left: 8px solid white;
-    border-right: 0;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpolygon points='6 3 20 12 6 21 6 3'/%3E%3C/svg%3E");
     margin-left: 2px;
 }
 .motion:not([hidden]) {
@@ -89,14 +95,14 @@
     justify-content: space-between;
 }
 .hero nav {
-    padding-top: clamp(22px, 3vw, 42px);
+    padding-top: 36px;
 }
 .hero nav div {
-    gap: clamp(18px, 3.2vw, 46px);
+    gap: 40px;
 }
 .hero nav a {
     display: block;
-    font-size: clamp(13px, 1.05vw, 15px);
+    font-size: 15px;
     font-weight: 550;
     text-decoration: none;
 }
@@ -108,17 +114,17 @@
 }
 .hero nav img {
     display: block;
-    width: clamp(103px, 10.6vw, 142px);
+    width: 128px;
 }
 .hero h1 {
     line-height: 0;
 }
 .purpose {
-    font-size: clamp(33px, 4.1vw, 58px);
+    font-size: 56px;
     font-weight: 570;
     line-height: 1.08;
     letter-spacing: -0.055em;
-    margin: 60px 0 clamp(30px, 4vw, 56px);
+    margin: 60px 0 48px;
 }
 .purpose span {
     display: inline-block;
@@ -129,8 +135,8 @@
     gap: 4%;
     align-items: start;
     border-top: 1px solid #ffffff65;
-    padding: clamp(22px, 2.5vw, 36px) 0 clamp(46px, 5vw, 74px);
-    font-size: clamp(13px, 1.08vw, 15px);
+    padding: 32px 0 64px;
+    font-size: 15px;
     line-height: 1.55;
     color: #ecf3f5;
 }
@@ -143,7 +149,7 @@
 }
 .info strong {
     display: block;
-    font-size: clamp(15px, 1.36vw, 19px);
+    font-size: 18px;
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: -0.02em;
@@ -171,6 +177,18 @@
     margin: 0;
 }
 @media (max-width: 760px) {
+    .hero nav {
+        padding-top: 24px;
+    }
+    .hero nav div {
+        gap: 24px;
+    }
+    .hero nav img {
+        width: 104px;
+    }
+    .purpose {
+        font-size: 44px;
+    }
     .info {
         grid-template-columns: 1fr 1.55fr 1fr;
         gap: 3%;
@@ -180,13 +198,19 @@
     .hero nav img {
         width: 80px;
     }
+    .info {
+        font-size: 14px;
+    }
+    .info strong {
+        font-size: 16px;
+    }
     .hero nav div {
         gap: 14px;
     }
     .hero nav a {
         font-size: 12px;
     }
-    .landscape video {
+    .landscape :is(video, img) {
         object-position: 66% 40%;
     }
     .facets {
@@ -212,7 +236,7 @@
         height: 28px;
     }
     .purpose {
-        font-size: clamp(29px, 8vw, 40px);
+        font-size: 36px;
         max-width: 13ch;
         text-wrap: balance;
         margin-top: 56px;

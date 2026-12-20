@@ -3,19 +3,24 @@ import styles from "./Footer.module.css";
 ---
 
 <footer class={styles.footer} id="contact">
-    <div class="wrap">
-        <div class={styles.contactRow}>
-            <img alt="Highlife Church" src="/logo.svg" />
-            <address>
-                <a href="mailto:admin@highlifechurch.com.au">admin@highlifechurch.com.au</a>
-                <a href="https://www.facebook.com/highlifeCh">Facebook ↗</a>
-            </address>
-        </div>
-        <div class={styles.credits}>
-            <small>
-                © Highlife Church<span>Southern Highlands, NSW</span>
-            </small>
-            <a href="#top">Back to top ↑</a>
+    <div class:list={["wrap", styles.grid]}>
+        <img alt="Highlife Church" src="/logo.svg" />
+        <div class={styles.details}>
+            <dl>
+                <div>
+                    <dt>Email</dt>
+                    <dd>
+                        <a href="mailto:admin@highlifechurch.com.au">admin@highlifechurch.com.au</a>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Follow</dt>
+                    <dd>
+                        <a href="https://www.facebook.com/highlifeCh">Facebook</a>
+                    </dd>
+                </div>
+            </dl>
+            <small>© Highlife Church · Southern Highlands, NSW</small>
         </div>
     </div>
 </footer>

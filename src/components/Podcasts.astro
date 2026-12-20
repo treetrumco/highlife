@@ -1,12 +1,15 @@
 ---
 import episodes from "@/data/episodes.json";
+import Icon from "./Icon.astro";
 import styles from "./Podcasts.module.css";
 ---
 
 <section class={styles.podcasts} id="podcasts">
     <div>
         <h2>Podcasts</h2>
-        <a href="https://adminujw.podbean.com/">All messages on Podbean ↗</a>
+        <a href="https://adminujw.podbean.com/">
+            All messages on Podbean <Icon name="arrow-up-right" />
+        </a>
     </div>
     <div class={styles.episodes}>
         <div id="list">
