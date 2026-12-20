@@ -1,6 +1,6 @@
 ---
-showBanner: true
-showSection: true
+showBanner: false
+showSection: false
 banner: Christmas and January service times
 eyebrow: December 2025 – January 2026
 title: Christmas at Highlife
