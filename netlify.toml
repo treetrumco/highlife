@@ -1,4 +1,7 @@
-# Gatsby 2 / webpack 4 needs Node 18 + legacy OpenSSL (MD4 hashing)
-[build.environment]
-  NODE_VERSION = "18"
-  NODE_OPTIONS = "--openssl-legacy-provider"
+# The live Netlify project still uses Gatsby settings.
+[context.deploy-preview]
+command = "pnpm build"
+publish = "dist"
+
+[context.deploy-preview.environment]
+NETLIFY_SKIP_GATSBY_BUILD_PLUGIN = "true"

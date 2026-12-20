@@ -1,0 +1,101 @@
+/* Any number of sections: photo side alternates, tone cycles green/purple/blue. */
+.sections article {
+    --figure: 34%;
+    --text: 58%;
+    padding: var(--space) 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: var(--figure) var(--text);
+    justify-content: space-between;
+    align-items: start;
+}
+.sections article:nth-child(even) {
+    grid-template-columns: var(--text) var(--figure);
+}
+.sections article:nth-child(even) figure {
+    order: 2;
+}
+.sections article:nth-child(3n + 2) {
+    --tone: var(--purple);
+}
+.sections article:nth-child(3n) {
+    --tone: var(--blue);
+}
+.sections article:has(img + img) {
+    --figure: 42%;
+    --text: 51%;
+}
+.sections article figure:has(img + img) {
+    display: flex;
+    gap: 10px;
+    align-items: start;
+}
+.sections figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.sections figure img:only-child {
+    max-width: 305px;
+}
+.sections figure img:not(:only-child) {
+    width: calc(50% - 5px);
+}
+.eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tone);
+    line-height: 1.25;
+    margin-bottom: 8px;
+}
+.sections article h2 {
+    margin-bottom: 16px;
+}
+.sections article blockquote {
+    padding-left: 18px;
+    border-left: 2px solid var(--tone);
+}
+@media (max-width: 760px) {
+    .sections article:has(img + img) {
+        --figure: 34%;
+        --text: 58%;
+    }
+    .sections article figure:has(img + img) {
+        display: grid;
+    }
+    .sections figure img:not(:only-child) {
+        width: 90%;
+        margin-left: auto;
+    }
+}
+@media (max-width: 620px) {
+    .sections article {
+        display: block;
+    }
+    .sections figure {
+        margin-bottom: 24px;
+    }
+    .sections figure img:only-child {
+        width: 74%;
+    }
+    .sections article figure:has(img + img) {
+        display: flex;
+    }
+    .sections figure img:not(:only-child) {
+        width: calc(50% - 5px);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .sections article {
+            animation: appear linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 24%;
+        }
+        @keyframes appear {
+            from {
+                transform: translateY(12px);
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+.archive {
+    width: min(88%, 760px);
+    margin: 64px auto;
+}
+.archive h1 {
+    margin: 24px 0;
+    line-height: 1.15;
+}
+.archive iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    border: 0;
+}
+.archive p {
+    max-width: 100%;
+}
+.archive li {
+    margin: 8px 0;
+}

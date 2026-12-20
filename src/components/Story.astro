@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from "astro:content";
+import styles from "./Story.module.css";
+
+const story = (await getEntry("story", "story"))!;
+const { Content } = await render(story);
+const { verse } = story.data;
+---
+
+<section class={styles.story} id="story">
+    <div>
+        <h2>Our story</h2>
+        <Content />
+    </div>
+    {verse && (
+        <blockquote>
+            {verse.text}
+            {verse.reference && <cite>{verse.reference}</cite>}
+        </blockquote>
+    )}
+</section>

@@ -1,0 +1,17 @@
+---
+// Static Keystatic admin for production (Keystatic Cloud runs client-side).
+import Admin from "./Admin";
+---
+
+<!doctype html>
+<html lang="en-AU">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>Highlife Church CMS</title>
+    </head>
+    <body>
+        <Admin client:only="react" />
+    </body>
+</html>

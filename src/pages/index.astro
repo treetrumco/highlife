@@ -1,0 +1,44 @@
+---
+import { getEntry } from "astro:content";
+import Announcements from "@/components/Announcements.astro";
+import Footer from "@/components/Footer.astro";
+import Hero from "@/components/Hero.astro";
+import Podcasts from "@/components/Podcasts.astro";
+import Sections from "@/components/Sections.astro";
+import Story from "@/components/Story.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getSite } from "@/lib/site";
+
+const site = await getSite();
+const { location } = (await getEntry("header", "header"))!.data;
+
+const church = {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    name: "Highlife Church",
+    url: "https://highlifechurch.com.au",
+    logo: "https://highlifechurch.com.au/favicon.png",
+    image: "https://highlifechurch.com.au/og.jpg",
+    email: site.email,
+    foundingDate: "2016",
+    sameAs: site.facebook ? [site.facebook] : [],
+    location: {
+        "@type": "Place",
+        name: location.name,
+        address: location.address.split("\n").join(", "),
+        hasMap: location.mapUrl,
+    },
+};
+---
+
+<Layout>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(church)} />
+    <Hero />
+    <Announcements />
+    <main class="wrap">
+        <Story />
+        <Sections />
+        <Podcasts />
+    </main>
+    <Footer />
+</Layout>

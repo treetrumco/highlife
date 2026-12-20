@@ -1,0 +1,6 @@
+# Old Netlify CMS address
+/admin /keystatic 301
+/admin/* /keystatic 301
+
+# Keystatic admin is a client-side app; serve it for every /keystatic/* path
+/keystatic/* /keystatic 200

@@ -1,0 +1,31 @@
+---
+import { getSite } from "@/lib/site";
+import styles from "./Footer.module.css";
+
+const { email, facebook } = await getSite();
+---
+
+<footer class={styles.footer} id="contact">
+    <div class:list={["wrap", styles.grid]}>
+        <img alt="Highlife Church" src="/logo.svg" width="102" height="90" />
+        <div class={styles.details}>
+            <dl>
+                <div>
+                    <dt>Email</dt>
+                    <dd>
+                        <a href={`mailto:${email}`}>{email}</a>
+                    </dd>
+                </div>
+                {facebook && (
+                    <div>
+                        <dt>Follow</dt>
+                        <dd>
+                            <a href={facebook}>Facebook</a>
+                        </dd>
+                    </div>
+                )}
+            </dl>
+            <small>© Highlife Church · Southern Highlands, NSW</small>
+        </div>
+    </div>
+</footer>

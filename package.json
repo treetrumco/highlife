@@ -1,62 +1,42 @@
 {
-  "name": "highlife-church-gatsby",
+  "name": "highlife",
+  "version": "0.0.0",
   "private": true,
-  "description": "A simple starter to get up and developing quickly with Gatsby",
-  "version": "0.1.0",
-  "author": "Kyle Mathews <mathews.kyle@gmail.com>",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "check": "astro check",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "26"
+  },
   "dependencies": {
-    "@types/react-helmet": "^5.0.16",
-    "@types/styled-components": "^5.1.2",
-    "babel-plugin-styled-components": "^1.11.1",
-    "date-fns": "^2.15.0",
-    "gatsby": "^2.19.7",
-    "gatsby-image": "^2.2.43",
-    "gatsby-plugin-layout": "^1.1.23",
-    "gatsby-plugin-manifest": "^2.2.39",
-    "gatsby-plugin-netlify-cms": "^4.1.40",
-    "gatsby-plugin-offline": "^3.0.32",
-    "gatsby-plugin-react-helmet": "^3.1.21",
-    "gatsby-plugin-sass": "^2.1.29",
-    "gatsby-plugin-sharp": "^2.4.7",
-    "gatsby-plugin-styled-components": "^3.1.19",
-    "gatsby-plugin-typescript": "^2.2.0",
-    "gatsby-source-filesystem": "^2.1.46",
-    "gatsby-transformer-remark": "^2.6.53",
-    "gatsby-transformer-sharp": "^2.3.17",
-    "minimist": "^1.2.5",
-    "modernizr": "^3.13.1",
-    "netlify-cms-app": "^2.12.19",
-    "normalize.css": "^8.0.1",
-    "parallax-js": "^3.1.0",
-    "polished": "^3.7.2",
-    "react": "^16.12.0",
-    "react-dom": "^16.14.0",
-    "react-helmet": "^5.2.1",
-    "remark": "^12.0.1",
-    "remark-html": "^12.0.0",
-    "remark-preset-lint-recommended": "^4.0.1",
-    "styled-components": "^5.1.1",
-    "typescript": "^3.9.7"
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "astro": "7.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
-    "prettier": "^1.19.1"
-  },
-  "keywords": [
-    "gatsby"
-  ],
-  "license": "MIT",
-  "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git@github.com:treetrum/highlife-gatsby.git"
-  },
-  "main": "gatsby-browser.js"
+    "@astrojs/check": "0.9.12",
+    "@astrojs/compiler-rs": "0.6.0",
+    "@types/node": "26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "6.0.3",
+    "wrangler": "4.173.1"
+  }
 }

@@ -1,0 +1,65 @@
+.announcements {
+    background: #e8f2ee;
+}
+.grid {
+    padding: var(--space) 0;
+    display: grid;
+    grid-template-columns: 34% 58%;
+    justify-content: space-between;
+    align-items: start;
+}
+.eyebrow {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+}
+/* Generic prose: content is free-form markdown */
+.body {
+    color: #29434b;
+}
+.body > :global(* + *) {
+    margin-top: 1em;
+}
+.body :global(:is(h3, h4)) {
+    margin: 1.6em 0 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #173442;
+}
+.body :global(:is(h3, h4) + *) {
+    margin-top: 0.4em;
+}
+.body :global(:is(ul, ol)) {
+    margin-bottom: 0;
+    padding-left: 1.2em;
+}
+.body :global(li + li) {
+    margin-top: 0.4em;
+}
+.body :global(li::marker) {
+    color: var(--green);
+}
+.body :global(strong) {
+    font-weight: 600;
+    color: #173442;
+}
+.body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+.body :global(a) {
+    color: var(--green);
+}
+@media (max-width: 620px) {
+    .grid {
+        display: block;
+    }
+    .body {
+        margin-top: 24px;
+    }
+}

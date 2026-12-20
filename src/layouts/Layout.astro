@@ -1,0 +1,59 @@
+---
+import { getSite } from "@/lib/site";
+import "@/styles/global.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+    noindex?: boolean;
+}
+
+const site = await getSite();
+const siteName = "Highlife Church";
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/(?:index)?\.html$/, "");
+const canonical = new URL(path, Astro.site).href;
+const image = new URL("/og.jpg", Astro.site).href;
+const imageAlt = "Highlife Church logo over the Southern Highlands at sunset";
+---
+
+<!doctype html>
+<html lang="en-AU">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex" />}
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" href="/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta name="theme-color" content="#132e3e" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:locale" content="en_AU" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <link
+            rel="preload"
+            as="font"
+            href="/fonts/dm.woff2"
+            type="font/woff2"
+            crossorigin="anonymous"
+        />
+        <slot name="head" />
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>

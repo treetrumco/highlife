@@ -1,0 +1,118 @@
+@font-face {
+    font-family: DM;
+    src: url("/fonts/dm.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #fcfbf7;
+    font:
+        430 16px/1.65 DM,
+        sans-serif;
+    letter-spacing: -0.012em;
+    color: #183340;
+    --green: #006e5b;
+    --purple: #874677;
+    --blue: #156280;
+    --line: #c9d3d0;
+    --space: 88px;
+}
+.wrap {
+    width: min(86%, 1080px);
+    margin-inline: auto;
+}
+h1,
+h2,
+p,
+blockquote,
+figure {
+    margin: 0;
+}
+p + p {
+    margin-top: 1em;
+}
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.27em;
+    transition: color 0.2s;
+}
+a:hover {
+    color: var(--green);
+}
+header,
+footer {
+    background: #132e3e;
+    color: #fff;
+}
+header a:hover,
+footer a:hover {
+    color: #aeeede;
+}
+:is(main, #announcements) h2 {
+    font-size: 36px;
+    line-height: 1.14;
+    font-weight: 580;
+    letter-spacing: -0.048em;
+    margin-bottom: 22px;
+}
+blockquote {
+    color: var(--tone, var(--green));
+    line-height: 1.48;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    margin-top: 24px;
+    text-wrap: pretty;
+}
+cite {
+    display: block;
+    font:
+        580 13px/1.4 DM,
+        sans-serif;
+    letter-spacing: 0;
+    margin-top: 10px;
+}
+/* Tables from the CMS editor; scroll sideways on narrow screens. */
+table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 24px 0;
+}
+:is(th, td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 24px 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+th {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tone, var(--green));
+    padding-top: 0;
+}
+tr:last-child td {
+    border-bottom: 0;
+}
+@media (max-width: 760px) {
+    .wrap {
+        width: 88%;
+    }
+    body {
+        font-size: 15px;
+        --space: 56px;
+    }
+    :is(main, #announcements) h2 {
+        font-size: 30px;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

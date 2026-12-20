@@ -1,0 +1,62 @@
+/* Mirrors the Podcasts grid so columns line up */
+.grid {
+    display: grid;
+    grid-template-columns: 34% 58%;
+    justify-content: space-between;
+    align-items: start;
+    padding: 56px 0;
+}
+.grid img {
+    width: 88px;
+    height: auto;
+    display: block;
+}
+.details dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 56px;
+    margin: 0;
+}
+.details dt {
+    color: #8fa9b5;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.details dd {
+    margin: 0;
+    font-weight: 560;
+}
+.footer a {
+    text-decoration: none;
+}
+.footer a:hover {
+    text-decoration: underline;
+}
+.details small {
+    display: block;
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid #ffffff24;
+    color: #8fa9b5;
+    font-size: 13px;
+}
+@media (max-width: 620px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 0;
+    }
+    .grid img {
+        width: 64px;
+    }
+}
+@media (min-width: 621px) {
+    .details {
+        text-align: right;
+    }
+    .details dl {
+        justify-content: flex-end;
+    }
+}

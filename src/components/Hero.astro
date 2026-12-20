@@ -1,0 +1,171 @@
+---
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import poster from "@/assets/poster.jpg";
+import { getAnnouncement } from "@/lib/announcement";
+import styles from "./Hero.module.css";
+import Icon from "./Icon.astro";
+
+const announcement = await getAnnouncement();
+const details = (await getEntry("header", "header"))!.data;
+---
+
+<header class={styles.hero} id="top">
+    {announcement.banner &&
+        (announcement.Content ? (
+            <a class={styles.banner} href="#announcements">
+                <span>{announcement.banner}</span>
+                <span class={styles.more}>
+                    See details <Icon name="arrow-right" />
+                </span>
+            </a>
+        ) : (
+            <p class={styles.banner}>{announcement.banner}</p>
+        ))}
+    <div class={styles.landscape} aria-hidden="true">
+        <video muted playsinline loop preload="none" data-src="/highlife.mp4"></video>
+        <Image
+            src={poster}
+            alt=""
+            widths={[800, 1200, 1600]}
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+        />
+        <svg class={styles.facets} viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice">
+            <path fill="#28bee1" d="M840 600 1165 8 1490 600Z" />
+            <path fill="#28bee1" d="M1165 8V600H1490Z" />
+            <path fill="#a05a98" d="M750 600 988 165 1226 600Z" />
+            <path fill="#a05a98" d="M988 165V600H1226Z" />
+            <path fill="#00a57e" d="M-150 600 90 162 330 600Z" />
+            <path fill="#00a57e" d="M90 162V600H330Z" />
+        </svg>
+    </div>
+    <button
+        data-motion
+        class={styles.motion}
+        hidden
+        type="button"
+        aria-label="Play background video"
+    ></button>
+    <div class="wrap">
+        <nav aria-label="Main">
+            <h1>
+                <img alt="Highlife Church" src="/logo.svg" width="102" height="90" />
+            </h1>
+            <div>
+                <a href="#story">
+                    <span>Our </span>story
+                </a>
+                <a href="#team">
+                    <span>Our </span>team
+                </a>
+                <a href="#podcasts">Podcasts</a>
+            </div>
+        </nav>
+        <p class={styles.purpose}>
+            {details.tagline.split(/\s+/).map((word, i) => (
+                <>
+                    <span style={`--i: ${i}`}>{word}</span>{" "}
+                </>
+            ))}
+        </p>
+        <div class={styles.info}>
+            <section>
+                <h2>Service time</h2>
+                <strong>{details.serviceTime}</strong>
+            </section>
+            <section>
+                <h2>Location</h2>
+                <strong>
+                    <a
+                        aria-label={`Get directions to ${details.location.name}`}
+                        href={details.location.mapUrl}
+                    >
+                        {details.location.name}&nbsp;
+                        <Icon name="arrow-up-right" />
+                    </a>
+                </strong>
+                <p>
+                    {details.location.address.split("\n").map((line, i) => (
+                        <>
+                            {i > 0 && <br />}
+                            {line}
+                        </>
+                    ))}
+                </p>
+            </section>
+            <section>
+                <h2>Online giving</h2>
+                <strong>{details.giving.accountName}</strong>
+                <dl>
+                    <dt>BSB</dt>
+                    <dd>{details.giving.bsb}</dd>
+                    <dt>Account</dt>
+                    <dd>{details.giving.accountNumber}</dd>
+                </dl>
+            </section>
+        </div>
+    </div>
+</header>
+<script>
+    const motion = document.querySelector<HTMLButtonElement>("[data-motion]")!;
+    const film = document.querySelector<HTMLVideoElement>("header video")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let optedOut = false;
+    let visible = true;
+    function syncMotion() {
+        motion.setAttribute("aria-label", (film.paused ? "Play" : "Pause") + " background video");
+    }
+    function playFilm() {
+        if (!film.src) film.src = film.dataset.src!;
+        film.muted = true;
+        film.play().catch(syncMotion);
+    }
+    function updateFilm() {
+        if (!visible || document.hidden || optedOut) film.pause();
+        else playFilm();
+    }
+    motion.hidden = false;
+    optedOut =
+        reduced.matches ||
+        Boolean(
+            (navigator as Navigator & { connection?: { saveData: boolean } }).connection?.saveData,
+        );
+    function revealFilm() {
+        if (!film.error) film.toggleAttribute("data-ready", true);
+    }
+    if (typeof film.requestVideoFrameCallback === "function") {
+        film.requestVideoFrameCallback(revealFilm);
+    } else {
+        film.addEventListener("playing", () => requestAnimationFrame(revealFilm), { once: true });
+    }
+    film.addEventListener("play", syncMotion);
+    film.addEventListener("pause", syncMotion);
+    film.addEventListener("error", () => {
+        film.removeAttribute("data-ready");
+        motion.hidden = true;
+    });
+    motion.addEventListener("click", () => {
+        optedOut = !film.paused;
+        updateFilm();
+    });
+    reduced.addEventListener("change", () => {
+        optedOut = reduced.matches;
+        updateFilm();
+    });
+    document.addEventListener("visibilitychange", updateFilm);
+    // Start the film once the page has settled so decoding doesn't compete with first paint
+    function observeFilm() {
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            updateFilm();
+        }).observe(film);
+    }
+    function whenIdle() {
+        if ("requestIdleCallback" in window) requestIdleCallback(observeFilm, { timeout: 2000 });
+        else setTimeout(observeFilm, 200);
+    }
+    if (document.readyState === "complete") whenIdle();
+    else addEventListener("load", whenIdle, { once: true });
+</script>
