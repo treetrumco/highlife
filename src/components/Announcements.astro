@@ -1,0 +1,24 @@
+---
+import { render } from "astro:content";
+import { getAnnouncement } from "@/lib/announcement";
+import styles from "./Announcements.module.css";
+
+const announcement = await getAnnouncement();
+const { Content } = announcement ? await render(announcement) : {};
+---
+
+{announcement && Content && (
+    <section class={styles.announcements} id="announcements">
+        <div class:list={["wrap", styles.grid]}>
+            <div>
+                {announcement.data.eyebrow && (
+                    <p class={styles.eyebrow}>{announcement.data.eyebrow}</p>
+                )}
+                <h2>{announcement.data.title}</h2>
+            </div>
+            <div class={styles.body}>
+                <Content />
+            </div>
+        </div>
+    </section>
+)}

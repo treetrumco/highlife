@@ -10,4 +10,14 @@ const videos = defineCollection({
     }),
     schema: z.object({ title: z.string().trim(), date: z.coerce.date() }),
 });
-export const collections = { videos };
+// Single entry; set `enabled: false` to hide the banner and section.
+const announcement = defineCollection({
+    loader: glob({ pattern: "announcement.md", base: "./content" }),
+    schema: z.object({
+        enabled: z.boolean().default(true),
+        banner: z.string().trim(),
+        eyebrow: z.string().trim().optional(),
+        title: z.string().trim(),
+    }),
+});
+export const collections = { videos, announcement };

@@ -1,9 +1,20 @@
 ---
+import { getAnnouncement } from "@/lib/announcement";
 import styles from "./Hero.module.css";
 import Icon from "./Icon.astro";
+
+const announcement = await getAnnouncement();
 ---
 
 <header class={styles.hero} id="top">
+    {announcement && (
+        <a class={styles.banner} href="#announcements">
+            <span>{announcement.data.banner}</span>
+            <span class={styles.more}>
+                See details <Icon name="arrow-right" />
+            </span>
+        </a>
+    )}
     <div class={styles.landscape} aria-hidden="true">
         <video muted playsinline loop preload="none" data-src="/highlife.mp4"></video>
         <img src="/poster.jpg" width="1600" height="900" alt="" fetchpriority="high" />

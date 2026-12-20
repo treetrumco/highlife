@@ -2,12 +2,42 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-}
-.hero :global(.wrap) {
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
+}
+.hero > :global(.wrap) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.banner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 12px 24px;
+    background: var(--green);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+.more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 450;
+    text-decoration: underline;
+    text-decoration-color: #ffffff80;
+    text-underline-offset: 3px;
+}
+.banner:hover .more {
+    text-decoration-color: white;
 }
 .hero nav {
     margin-bottom: auto;
