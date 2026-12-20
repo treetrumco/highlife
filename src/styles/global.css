@@ -76,6 +76,29 @@ cite {
     letter-spacing: 0;
     margin-top: 10px;
 }
+/* Tables from the CMS editor; scroll sideways on narrow screens. */
+table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 24px 0;
+}
+:is(th, td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 24px 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+th {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tone, var(--green));
+    padding-top: 0;
+}
+tr:last-child td {
+    border-bottom: 0;
+}
 @media (max-width: 760px) {
     .wrap {
         width: 88%;

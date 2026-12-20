@@ -12,7 +12,7 @@
   "sortPackageJson": false,
   "ignorePatterns": [
     "public",
-    "content/videos",
+    "content",
     "pnpm-lock.yaml",
     "dist",
     ".astro",

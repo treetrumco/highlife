@@ -1,0 +1,2 @@
+# Keystatic admin is a client-side app; serve it for every /keystatic/* path
+/keystatic/* /keystatic 200

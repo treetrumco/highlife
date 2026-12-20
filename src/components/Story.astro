@@ -1,35 +1,21 @@
 ---
+import { getEntry, render } from "astro:content";
 import styles from "./Story.module.css";
+
+const story = (await getEntry("story", "story"))!;
+const { Content } = await render(story);
+const { verse } = story.data;
 ---
 
 <section class={styles.story} id="story">
     <div>
         <h2>Our story</h2>
-        <p>
-            Highlife Church was established in 2016. God’s desire is that every believer is called
-            to a higher purpose in Him, through intimacy with Christ.
-        </p>
-        <p>
-            We are passionate about the local church in our community, and to see the love of God
-            touch every person. Our desire is to see people set free by the power of God and the
-            promises of His word, to bring healing, wholeness and victory.
-        </p>
-        <p>
-            Our church is a place of hope, faith and worship where we put God first. We believe His
-            word is true for living successfully every day in all circumstances.
-        </p>
-        <p>
-            We love God’s presence and our hope is that every believer will personally experience
-            the powerful presence of the Holy Spirit to transform lives.
-        </p>
-        <p>
-            <a href="mailto:admin@highlifechurch.com.au">Contact us</a> for more information.
-        </p>
+        <Content />
     </div>
-    <blockquote>
-        Then suddenly, after I wrote down these messages, I saw a portal open into the heavenly
-        realm, and the same trumpet-voice I heard speaking with me at the beginning said, “Ascend
-        into this realm! I want to reveal to you what must happen after this.”
-        <cite>Revelation 4:1</cite>
-    </blockquote>
+    {verse && (
+        <blockquote>
+            {verse.text}
+            {verse.reference && <cite>{verse.reference}</cite>}
+        </blockquote>
+    )}
 </section>

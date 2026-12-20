@@ -349,10 +349,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
     .purpose span {
-        animation: arrive 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards;
-    }
-    .purpose span + span {
-        animation-delay: 0.25s;
+        animation: arrive 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+        animation-delay: calc(0.1s + var(--i) * 0.07s);
     }
     @keyframes arrive {
         from {

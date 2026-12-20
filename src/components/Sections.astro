@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import { getEntry, render } from "astro:content";
+import styles from "./Sections.module.css";
+
+// id="team" is the nav target, so keep the team section first.
+const items = await Promise.all(
+    ["pastors", "worship", "prayer-ministry"].map(async (id) => {
+        const entry = (await getEntry("sections", id))!;
+        return { ...entry.data, Content: (await render(entry)).Content };
+    }),
+);
+---
+
+<div class={styles.sections} id="team">
+    {items.map((item) => (
+        <article>
+            <figure>
+                {item.images.map((img) => (
+                    <Image src={img.image} alt={img.alt} />
+                ))}
+            </figure>
+            <div>
+                {item.eyebrow && <div class={styles.eyebrow}>{item.eyebrow}</div>}
+                <h2>{item.heading}</h2>
+                <item.Content />
+                {item.quote && (
+                    <blockquote>
+                        {item.quote.text}
+                        {item.quote.reference && <cite>{item.quote.reference}</cite>}
+                    </blockquote>
+                )}
+            </div>
+        </article>
+    ))}
+</div>

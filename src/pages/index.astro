@@ -1,11 +1,16 @@
 ---
+import { getEntry } from "astro:content";
 import Announcements from "@/components/Announcements.astro";
 import Footer from "@/components/Footer.astro";
 import Hero from "@/components/Hero.astro";
 import Podcasts from "@/components/Podcasts.astro";
+import Sections from "@/components/Sections.astro";
 import Story from "@/components/Story.astro";
-import Team from "@/components/Team.astro";
 import Layout from "@/layouts/Layout.astro";
+import { getSite } from "@/lib/site";
+
+const site = await getSite();
+const { location } = (await getEntry("header", "header"))!.data;
 
 const church = {
     "@context": "https://schema.org",
@@ -14,22 +19,14 @@ const church = {
     url: "https://highlifechurch.com.au",
     logo: "https://highlifechurch.com.au/favicon.png",
     image: "https://highlifechurch.com.au/og.jpg",
-    email: "admin@highlifechurch.com.au",
+    email: site.email,
     foundingDate: "2016",
-    sameAs: ["https://www.facebook.com/highlifeCh"],
-    address: {
-        "@type": "PostalAddress",
-        name: "Renwick Community Centre",
-        streetAddress: "Cnr Renwick Drive & Langley Avenue",
-        addressLocality: "Renwick",
-        addressRegion: "NSW",
-        postalCode: "2575",
-        addressCountry: "AU",
-    },
-    openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "https://schema.org/Sunday",
-        opens: "09:30",
+    sameAs: site.facebook ? [site.facebook] : [],
+    location: {
+        "@type": "Place",
+        name: location.name,
+        address: location.address.split("\n").join(", "),
+        hasMap: location.mapUrl,
     },
 };
 ---
@@ -40,7 +37,7 @@ const church = {
     <Announcements />
     <main class="wrap">
         <Story />
-        <Team />
+        <Sections />
         <Podcasts />
     </main>
     <Footer />

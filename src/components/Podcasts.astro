@@ -1,19 +1,27 @@
 ---
+import { getEntry } from "astro:content";
 import episodes from "@/data/episodes.json";
 import Icon from "./Icon.astro";
 import styles from "./Podcasts.module.css";
+
+const podcast = (await getEntry("podcasts", "podcasts"))!.data;
 ---
 
-<section class={styles.podcasts} id="podcasts">
+<section
+    class={styles.podcasts}
+    id="podcasts"
+    data-feed={podcast.feedUrl}
+    data-count={podcast.count}
+>
     <div>
         <h2>Podcasts</h2>
-        <a href="https://adminujw.podbean.com/">
+        <a href={podcast.url}>
             All messages on Podbean <Icon name="arrow-up-right" />
         </a>
     </div>
     <div class={styles.episodes}>
         <div id="list">
-            {episodes.map(({ url, title, details }) => (
+            {episodes.slice(0, podcast.count).map(({ url, title, details }) => (
                 <a class={styles.episode} href={url}>
                     <span>
                         <span class={styles.action} data-action>
@@ -65,15 +73,15 @@ import styles from "./Podcasts.module.css";
     });
     // Keep the bundled episodes available offline.
     async function refreshEpisodes() {
-        const response = await fetch("https://feed.podbean.com/adminujw/feed.xml");
+        const { feed, count } = document.querySelector<HTMLElement>("#podcasts")!.dataset;
+        const response = await fetch(feed!);
         if (!response.ok) return;
         const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
         const rows = Array.from(xml.querySelectorAll("item"))
-            .slice(0, 3)
+            .slice(0, Number(count))
             .map((item) => {
                 const url = new URL(item.querySelector("enclosure")!.getAttribute("url")!);
-                if (url.protocol !== "https:" || !url.hostname.endsWith(".podbean.com"))
-                    throw Error("Invalid audio URL");
+                if (url.protocol !== "https:") throw Error("Invalid audio URL");
                 const date = new Date(item.querySelector("pubDate")!.textContent!);
                 const minutes = Math.round(
                     Number(item.getElementsByTagNameNS("*", "duration")[0].textContent) / 60,

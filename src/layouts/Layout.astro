@@ -1,4 +1,5 @@
 ---
+import { getSite } from "@/lib/site";
 import "@/styles/global.css";
 
 interface Props {
@@ -7,12 +8,9 @@ interface Props {
     noindex?: boolean;
 }
 
+const site = await getSite();
 const siteName = "Highlife Church";
-const {
-    title = "Highlife Church | Renwick, Southern Highlands",
-    description = "A church in the Southern Highlands of NSW. Join us on Sundays at 9.30 am at Renwick Community Centre.",
-    noindex = false,
-} = Astro.props;
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/(?:index)?\.html$/, "");
 const canonical = new URL(path, Astro.site).href;
 const image = new URL("/og.jpg", Astro.site).href;

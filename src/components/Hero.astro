@@ -1,22 +1,27 @@
 ---
 import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
 import poster from "@/assets/poster.jpg";
 import { getAnnouncement } from "@/lib/announcement";
 import styles from "./Hero.module.css";
 import Icon from "./Icon.astro";
 
 const announcement = await getAnnouncement();
+const details = (await getEntry("header", "header"))!.data;
 ---
 
 <header class={styles.hero} id="top">
-    {announcement && (
-        <a class={styles.banner} href="#announcements">
-            <span>{announcement.data.banner}</span>
-            <span class={styles.more}>
-                See details <Icon name="arrow-right" />
-            </span>
-        </a>
-    )}
+    {announcement.banner &&
+        (announcement.Content ? (
+            <a class={styles.banner} href="#announcements">
+                <span>{announcement.banner}</span>
+                <span class={styles.more}>
+                    See details <Icon name="arrow-right" />
+                </span>
+            </a>
+        ) : (
+            <p class={styles.banner}>{announcement.banner}</p>
+        ))}
     <div class={styles.landscape} aria-hidden="true">
         <video muted playsinline loop preload="none" data-src="/highlife.mp4"></video>
         <Image
@@ -59,38 +64,45 @@ const announcement = await getAnnouncement();
             </div>
         </nav>
         <p class={styles.purpose}>
-            <span>Called to a</span> <span>higher purpose.</span>
+            {details.tagline.split(/\s+/).map((word, i) => (
+                <>
+                    <span style={`--i: ${i}`}>{word}</span>{" "}
+                </>
+            ))}
         </p>
         <div class={styles.info}>
             <section>
                 <h2>Service time</h2>
-                <strong>Sundays at 9.30 am</strong>
+                <strong>{details.serviceTime}</strong>
             </section>
             <section>
                 <h2>Location</h2>
                 <strong>
                     <a
-                        aria-label="Get directions to Renwick Community Centre"
-                        href="https://www.google.com/maps/search/?api=1&amp;query=Renwick+Community+Centre+NSW"
+                        aria-label={`Get directions to ${details.location.name}`}
+                        href={details.location.mapUrl}
                     >
-                        Renwick Community Centre&nbsp;
+                        {details.location.name}&nbsp;
                         <Icon name="arrow-up-right" />
                     </a>
                 </strong>
                 <p>
-                    Cnr Renwick Drive &amp; Langley&nbsp;Avenue
-                    <br />
-                    Renwick, NSW 2575
+                    {details.location.address.split("\n").map((line, i) => (
+                        <>
+                            {i > 0 && <br />}
+                            {line}
+                        </>
+                    ))}
                 </p>
             </section>
             <section>
                 <h2>Online giving</h2>
-                <strong>Highlife Church Inc</strong>
+                <strong>{details.giving.accountName}</strong>
                 <dl>
                     <dt>BSB</dt>
-                    <dd>633000</dd>
+                    <dd>{details.giving.bsb}</dd>
                     <dt>Account</dt>
-                    <dd>200101293</dd>
+                    <dd>{details.giving.accountNumber}</dd>
                 </dl>
             </section>
         </div>

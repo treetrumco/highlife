@@ -1,0 +1,12 @@
+tagline: Called to a higher purpose.
+serviceTime: Sundays at 9.30 am
+location:
+  name: Renwick Community Centre
+  address: |-
+    Cnr Renwick Drive & Langley Avenue
+    Renwick, NSW 2575
+  mapUrl: https://www.google.com/maps/search/?api=1&query=Renwick+Community+Centre+NSW
+giving:
+  accountName: Highlife Church Inc
+  bsb: '633000'
+  accountNumber: '200101293'
