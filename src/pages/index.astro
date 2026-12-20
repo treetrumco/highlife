@@ -6,9 +6,36 @@ import Podcasts from "@/components/Podcasts.astro";
 import Story from "@/components/Story.astro";
 import Team from "@/components/Team.astro";
 import Layout from "@/layouts/Layout.astro";
+
+const church = {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    name: "Highlife Church",
+    url: "https://highlifechurch.com.au",
+    logo: "https://highlifechurch.com.au/favicon.png",
+    image: "https://highlifechurch.com.au/og.jpg",
+    email: "admin@highlifechurch.com.au",
+    foundingDate: "2016",
+    sameAs: ["https://www.facebook.com/highlifeCh"],
+    address: {
+        "@type": "PostalAddress",
+        name: "Renwick Community Centre",
+        streetAddress: "Cnr Renwick Drive & Langley Avenue",
+        addressLocality: "Renwick",
+        addressRegion: "NSW",
+        postalCode: "2575",
+        addressCountry: "AU",
+    },
+    openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: "https://schema.org/Sunday",
+        opens: "09:30",
+    },
+};
 ---
 
 <Layout>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(church)} />
     <Hero />
     <Announcements />
     <main class="wrap">

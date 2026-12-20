@@ -1,10 +1,22 @@
 ---
 import "@/styles/global.css";
+
 interface Props {
     title?: string;
+    description?: string;
+    noindex?: boolean;
 }
-const { title = "Highlife Church | Renwick, Southern Highlands" } = Astro.props;
+
+const siteName = "Highlife Church";
+const {
+    title = "Highlife Church | Renwick, Southern Highlands",
+    description = "A church in the Southern Highlands of NSW. Join us on Sundays at 9.30 am at Renwick Community Centre.",
+    noindex = false,
+} = Astro.props;
 const path = Astro.url.pathname.replace(/(?:index)?\.html$/, "");
+const canonical = new URL(path, Astro.site).href;
+const image = new URL("/og.jpg", Astro.site).href;
+const imageAlt = "Highlife Church logo over the Southern Highlands at sunset";
 ---
 
 <!doctype html>
@@ -13,12 +25,27 @@ const path = Astro.url.pathname.replace(/(?:index)?\.html$/, "");
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
-        <meta
-            name="description"
-            content="Join Highlife Church on Sundays at 9.30 am at Renwick Community Centre in the Southern Highlands of NSW."
-        />
-        <link rel="canonical" href={new URL(path, Astro.site)} />
-        <link rel="icon" href="/favicon.png" />
+        <meta name="description" content={description} />
+        {noindex && <meta name="robots" content="noindex" />}
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" href="/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta name="theme-color" content="#132e3e" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:locale" content="en_AU" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+
         <link
             rel="preload"
             as="font"
@@ -26,6 +53,7 @@ const path = Astro.url.pathname.replace(/(?:index)?\.html$/, "");
             type="font/woff2"
             crossorigin="anonymous"
         />
+        <slot name="head" />
     </head>
     <body>
         <slot />

@@ -10,7 +10,10 @@ const { video } = Astro.props;
 const { Content } = await render(video);
 ---
 
-<Layout title={video.data.title + " | Highlife Church"}>
+<Layout
+    title={video.data.title + " | Highlife Church"}
+    description={`Watch “${video.data.title}”, a message from Highlife Church in the Southern Highlands of NSW.`}
+>
     <main class={styles.archive}>
         <a href="/videos">Video archive</a>
         <h1>{video.data.title}</h1>
