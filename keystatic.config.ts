@@ -47,10 +47,7 @@ const section = (label: string, slug: string) =>
 
 export default config({
     // Local files in dev; Keystatic Cloud (commits to GitHub) when deployed.
-    // branchPrefix hides other branches (PRs, Renovate) from the branch picker.
-    storage: import.meta.env.DEV
-        ? { kind: "local" }
-        : { kind: "cloud", branchPrefix: "keystatic/" },
+    storage: import.meta.env.DEV ? { kind: "local" } : { kind: "cloud" },
     cloud: { project: "highlife-church/highlife-church" },
     ui: {
         brand: { name: "Highlife Church" },
