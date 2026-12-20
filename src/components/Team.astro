@@ -1,11 +1,16 @@
 ---
+import { Image } from "astro:assets";
+import elaine from "@/assets/team/elaine.jpg";
+import georgia from "@/assets/team/georgia.jpg";
+import josh from "@/assets/team/josh.jpg";
+import timAngela from "@/assets/team/tim-angela.jpg";
 import styles from "./Team.module.css";
 ---
 
 <section class={styles.team} id="team" aria-label="Our team">
     <article>
         <figure>
-            <img src="/images/tim-angela.jpg" width="283" height="205" alt="Angela and Tim" />
+            <Image src={timAngela} alt="Angela and Tim" />
         </figure>
         <div>
             <div class={styles.role}>Pastors</div>
@@ -23,8 +28,8 @@ import styles from "./Team.module.css";
     </article>
     <article>
         <figure>
-            <img src="/images/josh.jpg" width="282" height="202" alt="Josh" />
-            <img src="/images/georgia.jpg" width="283" height="202" alt="Georgia" />
+            <Image src={josh} alt="Josh" />
+            <Image src={georgia} alt="Georgia" />
         </figure>
         <div>
             <div class={styles.role}>Worship</div>
@@ -43,7 +48,7 @@ import styles from "./Team.module.css";
     </article>
     <article>
         <figure>
-            <img src="/images/elaine.jpg" width="283" height="212" alt="Elaine" />
+            <Image src={elaine} alt="Elaine" />
         </figure>
         <div>
             <div class={styles.role}>Prayer ministry</div>

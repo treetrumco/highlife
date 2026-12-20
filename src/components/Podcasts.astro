@@ -16,6 +16,9 @@ import styles from "./Podcasts.module.css";
             {episodes.map(({ url, title, details }) => (
                 <a class={styles.episode} href={url}>
                     <span>
+                        <span class={styles.action} data-action>
+                            Play{" "}
+                        </span>
                         <span data-title>{title}</span>
                         <small>{details}</small>
                     </span>
@@ -34,10 +37,7 @@ import styles from "./Podcasts.module.css";
         for (const row of list.querySelectorAll("a")) {
             const active = audio.src === row.href && !audio.paused;
             row.toggleAttribute("data-playing", active);
-            row.setAttribute(
-                "aria-label",
-                (active ? "Pause " : "Play ") + row.querySelector("[data-title]")!.textContent,
-            );
+            row.querySelector("[data-action]")!.textContent = active ? "Pause " : "Play ";
         }
     }
     audio.addEventListener("play", syncPlayer);

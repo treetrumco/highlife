@@ -145,6 +145,7 @@
 .hero nav img {
     display: block;
     width: 128px;
+    height: auto;
 }
 .hero h1 {
     line-height: 0;
@@ -348,14 +349,14 @@
 }
 @media (prefers-reduced-motion: no-preference) {
     .purpose span {
-        animation: arrive 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.22s backwards;
+        animation: arrive 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards;
     }
     .purpose span + span {
-        animation-delay: 0.4s;
+        animation-delay: 0.25s;
     }
     @keyframes arrive {
         from {
-            opacity: 0;
+            opacity: 0.01;
             transform: translateY(0.44em);
         }
         to {

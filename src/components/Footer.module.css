@@ -8,6 +8,7 @@
 }
 .grid img {
     width: 88px;
+    height: auto;
     display: block;
 }
 .details dl {

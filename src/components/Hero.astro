@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import poster from "@/assets/poster.jpg";
 import { getAnnouncement } from "@/lib/announcement";
 import styles from "./Hero.module.css";
 import Icon from "./Icon.astro";
@@ -17,7 +19,14 @@ const announcement = await getAnnouncement();
     )}
     <div class={styles.landscape} aria-hidden="true">
         <video muted playsinline loop preload="none" data-src="/highlife.mp4"></video>
-        <img src="/poster.jpg" width="1600" height="900" alt="" fetchpriority="high" />
+        <Image
+            src={poster}
+            alt=""
+            widths={[800, 1200, 1600]}
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+        />
         <svg class={styles.facets} viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice">
             <path fill="#28bee1" d="M840 600 1165 8 1490 600Z" />
             <path fill="#28bee1" d="M1165 8V600H1490Z" />
@@ -37,7 +46,7 @@ const announcement = await getAnnouncement();
     <div class="wrap">
         <nav aria-label="Main">
             <h1>
-                <img alt="Highlife Church" src="/logo.svg" />
+                <img alt="Highlife Church" src="/logo.svg" width="102" height="90" />
             </h1>
             <div>
                 <a href="#story">
@@ -134,8 +143,17 @@ const announcement = await getAnnouncement();
         updateFilm();
     });
     document.addEventListener("visibilitychange", updateFilm);
-    new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        updateFilm();
-    }).observe(film);
+    // Start the film once the page has settled so decoding doesn't compete with first paint
+    function observeFilm() {
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            updateFilm();
+        }).observe(film);
+    }
+    function whenIdle() {
+        if ("requestIdleCallback" in window) requestIdleCallback(observeFilm, { timeout: 2000 });
+        else setTimeout(observeFilm, 200);
+    }
+    if (document.readyState === "complete") whenIdle();
+    else addEventListener("load", whenIdle, { once: true });
 </script>
