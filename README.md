@@ -17,7 +17,7 @@ pnpm build
 pnpm preview
 ```
 
-The preview command serves the last build through Wrangler Pages.
+The preview command serves the last build through Wrangler.
 
 ## Content
 
@@ -27,10 +27,12 @@ The podcast player refreshes the latest three messages from Podbean in the brows
 
 The video is a silent loop with a still poster and reduced-motion support. Footage credits and the DM Sans licence ship with the site in `public`.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-The [Cloudflare configuration](https://github.com/treetrumco/cloudflare/blob/main/pages.tf) connects the `highlife` Pages project directly to GitHub. Cloudflare runs `pnpm build` and publishes `dist`. The project pins pnpm in both build environments. Update that setting alongside `packageManager` when upgrading pnpm.
+GitHub Actions builds the site and deploys the static files in `dist` with Wrangler. Pushes to `master` deploy the production Worker. The domain is managed separately.
 
-Each push to a branch other than `master` gets a public preview. Cloudflare posts the preview link on same-repository pull requests. Pushes to `master` update the production Pages deployment. GitHub Actions runs the PR checks independently and needs no Cloudflare token.
+Each same-repository pull request gets a Worker Preview called `pr-<number>`. The preview workflow updates a single PR comment with the URL and deletes the preview on close or merge. Fork and Dependabot PRs run CI without deployment credentials.
 
-Before cutover, reconcile edits to the Gatsby homepage on `master` since the migration branched. The existing Netlify CMS writes to the old content files. Switch the domain only after checking the Pages deployment.
+The `workers-deploy` group in `treetrumco/secrets` supplies `WORKERS_CLOUDFLARE_API_TOKEN`. The Cloudflare account ID is in `wrangler.jsonc`.
+
+Before cutover, reconcile any intervening Gatsby CMS edits with the Astro components. The existing Netlify project still hosts the live domain.
