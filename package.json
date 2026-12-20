@@ -25,7 +25,7 @@
     "gatsby-transformer-sharp": "^2.3.17",
     "minimist": "^1.2.5",
     "modernizr": "^3.13.1",
-    "netlify-cms-app": "^2.11.26",
+    "netlify-cms-app": "^2.12.19",
     "normalize.css": "^8.0.1",
     "parallax-js": "^3.1.0",
     "polished": "^3.4.4",
