@@ -2,20 +2,20 @@
 showBanner: true
 showSection: true
 banner: Christmas and January service times
-eyebrow: December 2025 – January 2026
+eyebrow: December 2026 – January 2027
 title: Christmas at Highlife
 ---
-Here's our church calendar for December 2025 and January 2026. Sunday services are at 9.30 am at Renwick Community Centre.
+Here's our church calendar for December 2026 and January 2027. Sunday services are at 9.30 am at Renwick Community Centre.
 
-| Date                     | Service                                        |
-| ------------------------ | ---------------------------------------------- |
-| Sun 7 Dec 2025           | Carols service, “The Glory of Heaven”, 9.30 am |
-| Sun 14 Dec 2025          | Sunday service, 9.30 am                        |
-| Sun 21 Dec 2025          | Sunday service, 9.30 am                        |
-| Thu 25 Dec 2025          | No church                                      |
-| Sun 28 Dec 2025          | No church                                      |
-| Sun 4 Jan 2026           | No church                                      |
-| Sun 11, 18 & 25 Jan 2026 | Sunday service, 9.30 am                        |
-| Sun 1 Feb 2026           | Water baptism service                          |
+| Date            | Service                                         |
+| --------------- | ----------------------------------------------- |
+| Sun 13 Dec 2026 | Christmas service, “His Name is Jesus”, 9.30 am |
+| Sun 20 Dec 2026 | Sunday service, 9.30 am                         |
+| Fri 25 Dec 2026 | No church                                       |
+| Sun 27 Dec 2026 | No church                                       |
+| Sun 3 Jan 2027  | No church                                       |
+| Sun 10 Jan 2027 | No church                                       |
+| Sun 17 Jan 2027 | Church BBQ.  Details to be confirmed            |
+| Sun 24 Jan 2027 | Sunday service, 9.30 am                         |
 
 Our midweek meetings will also resume in February.
