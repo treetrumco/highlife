@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
+import forest from "@/assets/forest.jpg";
 import styles from "./Story.module.css";
 
 const story = (await getEntry("story", "story"))!;
@@ -7,15 +9,20 @@ const { Content } = await render(story);
 const { verse } = story.data;
 ---
 
-<section class={styles.story} id="story">
-    <div>
+<section id="story">
+    <div class:list={["wrap", styles.copy]}>
         <h2>Our story</h2>
         <Content />
     </div>
     {verse && (
-        <blockquote>
-            {verse.text}
-            {verse.reference && <cite>{verse.reference}</cite>}
-        </blockquote>
+        <div class={styles.verse}>
+            <Image src={forest} alt="" widths={[720, 1200, 1600]} sizes="100vw" />
+            <div class="wrap">
+                <blockquote>
+                    {verse.text}
+                    {verse.reference && <cite>{verse.reference}</cite>}
+                </blockquote>
+            </div>
+        </div>
     )}
 </section>

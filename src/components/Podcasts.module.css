@@ -1,72 +1,147 @@
 .podcasts {
-    padding: var(--space) 0;
-    border-top: 1px solid var(--line);
+    background: linear-gradient(125deg, #104d4d, #133447 75%);
+    color: #fff;
+    color-scheme: dark;
+}
+.grid {
+    padding-block: var(--space);
     display: grid;
     grid-template-columns: 34% 58%;
     justify-content: space-between;
     align-items: start;
 }
+.intro h2 {
+    margin-bottom: 14px;
+}
+.intro a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+    color: #a9ecd8;
+    font-weight: 510;
+    text-decoration-color: #a9ecd885;
+}
+.intro a:hover {
+    color: #fff;
+    text-decoration-color: currentColor;
+}
 .episodes {
     min-width: 0;
 }
-.podcasts .episode {
+.episode {
     display: flex;
     align-items: center;
-    gap: 16px;
-    color: #173442;
-    font-weight: 600;
+    gap: 20px;
+    font-weight: 550;
     line-height: 1.4;
     text-decoration: none;
-    padding: 16px 0;
-    font-size: 17px;
+    padding: 20px 0;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
 }
-.podcasts .episode:first-child {
+.episode:first-child {
     padding-top: 0;
 }
-.episode + .episode {
-    border-top: 1px solid var(--line);
+.episode:last-of-type,
+.episode[aria-current] {
+    padding-bottom: 0;
+}
+.episode ~ .episode {
+    border-top: 1px solid #ffffff30;
 }
 .episode::before {
     content: "";
-    width: 38px;
-    height: 38px;
+    width: 46px;
+    height: 46px;
     flex: none;
-    background: var(--green)
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpolygon points='6 3 20 12 6 21 6 3'/%3E%3C/svg%3E")
-        center / 16px no-repeat;
+    background: #b8efdc
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23133143' stroke='%23133143' stroke-width='2' stroke-linejoin='round'%3E%3Cpolygon points='6 3 20 12 6 21 6 3'/%3E%3C/svg%3E")
+        center / 17px no-repeat;
     border-radius: 50%;
+}
+.episode:hover,
+.episode[data-playing] {
+    color: #a9ecd8;
 }
 .episode:hover::before,
 .episode[aria-current]::before {
-    background-color: #133143;
+    background-color: white;
 }
-.episodes:has(audio:not([hidden])) .episode[data-playing]::before {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='14' y='4' width='4' height='16' rx='1'/%3E%3Crect x='6' y='4' width='4' height='16' rx='1'/%3E%3C/svg%3E");
+.episode[data-playing]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23133143'%3E%3Crect x='14' y='4' width='4' height='16' rx='1'/%3E%3Crect x='6' y='4' width='4' height='16' rx='1'/%3E%3C/svg%3E");
+    box-shadow: 0 0 0 5px #a9ecd830;
 }
-.episode small {
-    display: block;
-    font-size: 13px;
-    font-weight: 430;
-    color: #53656c;
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-top: 4px;
 }
-.episodes audio {
-    width: 100%;
-    margin-top: 12px;
-}
-.podcasts a {
+.meta small {
     font-size: 14px;
-    color: var(--green);
+    font-weight: 430;
+    color: #bdd6dd;
+    letter-spacing: -0.01em;
 }
-@media (max-width: 620px) {
-    .podcasts {
+.meta svg {
+    display: none;
+}
+.episode[data-playing]:not([data-waiting]) .meta svg {
+    display: block;
+}
+.episode[data-waiting] .meta::after {
+    content: "Loading…";
+    font-size: 13px;
+    font-weight: 450;
+}
+@media (prefers-reduced-motion: reduce) {
+    .podcasts a {
+        transition: none;
+    }
+}
+@media (max-width: 680px) {
+    .grid {
         display: block;
     }
-    .episodes {
-        margin-top: 24px;
+    .intro h2 {
+        margin-bottom: 6px;
     }
-    .podcasts .episode {
+    .episodes {
+        margin-top: 36px;
+    }
+    .episode {
         font-size: 16px;
+        gap: 16px;
+    }
+    .episode::before {
+        width: 42px;
+        height: 42px;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .episode::before,
+    .intro a svg {
+        transition:
+            scale 0.25s ease,
+            translate 0.25s ease,
+            background-color 0.25s ease;
+    }
+    .intro a:hover svg {
+        translate: 2px -2px;
+    }
+    .episode:hover::before {
+        scale: 1.08;
+    }
+    .episode[data-playing] .meta path {
+        transform-origin: center;
+        animation: pulse 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+        to {
+            transform: scaleY(0.25);
+        }
     }
 }
 /* Visually hidden play/pause prefix for the accessible name */

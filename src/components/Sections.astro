@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
 import styles from "./Sections.module.css";
 
-// id="team" is the nav target, so keep the team section first.
 const items = await Promise.all(
     ["pastors", "worship", "prayer-ministry"].map(async (id) => {
         const entry = (await getEntry("sections", id))!;
@@ -12,17 +11,20 @@ const items = await Promise.all(
 );
 ---
 
-<div class={styles.sections} id="team">
+<section class:list={["wrap", styles.sections]} id="team">
+    <h2>Our team</h2>
     {items.map((item) => (
         <article>
             <figure>
                 {item.images.map((img) => (
-                    <Image src={img.image} alt={img.alt} />
+                    <Image src={img.image} alt={img.alt} quality={90} />
                 ))}
             </figure>
-            <div>
+            <div class={styles.heading}>
                 {item.eyebrow && <div class={styles.eyebrow}>{item.eyebrow}</div>}
-                <h2>{item.heading}</h2>
+                <h3>{item.heading}</h3>
+            </div>
+            <div class={styles.bio}>
                 <item.Content />
                 {item.quote && (
                     <blockquote>
@@ -33,4 +35,4 @@ const items = await Promise.all(
             </div>
         </article>
     ))}
-</div>
+</section>

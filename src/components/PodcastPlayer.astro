@@ -1,0 +1,254 @@
+---
+import styles from "./PodcastPlayer.module.css";
+
+interface Props {
+    url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<audio hidden preload="none"></audio>
+<div class={styles.player} data-player role="group" hidden>
+    <div class={styles.timeline}>
+        <span data-elapsed>0:00</span>
+        <input type="range" aria-label="Playback position" data-seek min="0" value="0" disabled />
+        <span data-duration>–:––</span>
+    </div>
+    <div class={styles.tools}>
+        {[-15, 30].map((seconds) => {
+            const label = seconds < 0 ? "Back 15 seconds" : "Forward 30 seconds";
+            return (
+                <button type="button" data-skip={seconds} aria-label={label} title={label} disabled>
+                    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+                        <path
+                            d="M14 4.5a10.25 10.25 0 1 1-7.25 3M17 1.5l-3 3 3 3"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            transform={seconds > 0 ? "translate(28 0) scale(-1 1)" : undefined}
+                        />
+                        <text x="14" y="18.5" text-anchor="middle" fill="currentColor">
+                            {Math.abs(seconds)}
+                        </text>
+                    </svg>
+                </button>
+            );
+        })}
+        <label class={styles.speed}>
+            <select aria-label="Playback speed" title="Playback speed">
+                {[0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => (
+                    <option value={rate} selected={rate === 1}>
+                        {rate}×
+                    </option>
+                ))}
+            </select>
+            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+                <path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+        </label>
+        <button type="button" data-mute aria-label="Mute" title="Mute">
+            <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="1.8"
+                aria-hidden="true"
+            >
+                <path d="M3 9h4l5-4v14l-5-4H3z" />
+                <path class={styles.sound} d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+                <path class={styles.silent} d="m16 9 6 6m0-6-6 6" />
+            </svg>
+        </button>
+        <input type="range" aria-label="Volume" data-volume value="100" />
+    </div>
+    <p role="status">
+        <span>
+            Unable to play here. <a href={url}>Listen on Podbean</a>
+        </span>
+    </p>
+</div>
+
+<script>
+    const section = document.querySelector("#podcasts")!;
+    const list = section.querySelector<HTMLElement>("#list")!;
+    const audio = section.querySelector("audio")!;
+    const player = section.querySelector<HTMLElement>("[data-player]")!;
+    const seek = player.querySelector<HTMLInputElement>("[data-seek]")!;
+    const elapsed = player.querySelector("[data-elapsed]")!;
+    const duration = player.querySelector("[data-duration]")!;
+    const skips = player.querySelectorAll<HTMLButtonElement>("[data-skip]");
+    const speed = player.querySelector("select")!;
+    const mute = player.querySelector<HTMLButtonElement>("[data-mute]")!;
+    const volume = player.querySelector<HTMLInputElement>("[data-volume]")!;
+    let current: HTMLAnchorElement | undefined;
+    let scrubbing = false;
+
+    function clock(seconds: number) {
+        const hours = Math.floor(seconds / 3600);
+        const minutes = Math.floor(seconds / 60) % 60;
+        const pad = (value: number) => String(value).padStart(2, "0");
+        return (hours ? hours + ":" + pad(minutes) : minutes) + ":" + pad(Math.floor(seconds % 60));
+    }
+
+    function fill(input: HTMLInputElement, percent: number) {
+        input.style.setProperty("--progress", percent + "%");
+    }
+
+    function showTime(seconds: number) {
+        const total = Number(seek.max);
+        elapsed.textContent = clock(seconds);
+        seek.setAttribute("aria-valuetext", elapsed.textContent + " of " + duration.textContent);
+        fill(seek, total ? (seconds / total) * 100 : 0);
+    }
+
+    function syncTime() {
+        if (scrubbing) return;
+        seek.valueAsNumber = Math.floor(audio.currentTime);
+        showTime(seek.valueAsNumber);
+    }
+
+    function syncDuration() {
+        const total = Number.isFinite(audio.duration) ? Math.floor(audio.duration) : 0;
+        seek.max = String(total);
+        seek.disabled = !total;
+        for (const button of skips) button.disabled = !total;
+        duration.textContent = total ? clock(total) : "–:––";
+        syncTime();
+    }
+
+    // Preview the time during a drag, then ask the stream to seek just once.
+    seek.addEventListener("input", () => {
+        scrubbing = true;
+        showTime(seek.valueAsNumber);
+    });
+    seek.addEventListener("change", () => {
+        scrubbing = false;
+        audio.currentTime = seek.valueAsNumber;
+    });
+    // Returning to the original position ends the drag without a change event.
+    seek.addEventListener("pointerup", () => {
+        scrubbing = false;
+    });
+    seek.addEventListener("pointercancel", () => {
+        scrubbing = false;
+        syncTime();
+    });
+    audio.addEventListener("durationchange", syncDuration);
+    audio.addEventListener("timeupdate", syncTime);
+    for (const button of skips) {
+        button.addEventListener("click", () => {
+            const next = audio.currentTime + Number(button.dataset.skip);
+            audio.currentTime = Math.max(0, Math.min(next, audio.duration));
+        });
+    }
+    speed.addEventListener("change", () => {
+        audio.defaultPlaybackRate = audio.playbackRate = Number(speed.value);
+    });
+
+    function syncVolume() {
+        const silent = audio.muted || !audio.volume;
+        mute.title = silent ? "Unmute" : "Mute";
+        mute.setAttribute("aria-label", mute.title);
+        mute.toggleAttribute("data-silent", silent);
+        volume.valueAsNumber = silent ? 0 : Math.round(audio.volume * 100);
+        fill(volume, volume.valueAsNumber);
+    }
+    mute.addEventListener("click", () => {
+        if (!audio.volume) {
+            audio.volume = 1;
+            audio.muted = false;
+        } else audio.muted = !audio.muted;
+        syncVolume();
+    });
+    volume.addEventListener("input", () => {
+        audio.volume = volume.valueAsNumber / 100;
+        audio.muted = false;
+    });
+    audio.addEventListener("volumechange", syncVolume);
+    syncVolume();
+
+    function syncPlayback() {
+        if (!current) return;
+        const playing = !audio.paused && !audio.ended && !audio.error;
+        current.toggleAttribute("data-playing", playing);
+        current.toggleAttribute(
+            "data-waiting",
+            playing && audio.readyState < audio.HAVE_FUTURE_DATA,
+        );
+        current.querySelector("[data-action]")!.textContent = playing ? "Pause " : "Play ";
+    }
+    for (const event of ["play", "playing", "pause", "waiting", "ended"]) {
+        audio.addEventListener(event, syncPlayback);
+    }
+    function showError() {
+        audio.pause();
+        syncPlayback();
+        player.setAttribute("data-error", "");
+    }
+    audio.addEventListener("error", showError);
+
+    // The links still open the MP3 directly without JavaScript or with a modifier key.
+    for (const row of list.querySelectorAll("a")) row.setAttribute("role", "button");
+    list.addEventListener("keydown", (event) => {
+        if (
+            event.key === " " &&
+            event.target instanceof HTMLAnchorElement &&
+            event.target.parentElement === list
+        ) {
+            event.preventDefault();
+            if (!event.repeat) event.target.click();
+        }
+    });
+    list.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const row = event.target.closest("a");
+        if (
+            row?.parentElement !== list ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+        )
+            return;
+        event.preventDefault();
+        if (row === current && !audio.paused && !audio.error) {
+            audio.pause();
+            return;
+        }
+        player.removeAttribute("data-error");
+        if (row !== current || audio.error) {
+            audio.pause();
+            syncPlayback();
+            current?.removeAttribute("aria-current");
+            current = row;
+            current.setAttribute("aria-current", "true");
+            // Move only the controls. Moving the audio element can interrupt playback.
+            row.after(player);
+            player.hidden = false;
+            const title = row.querySelector("[data-title]")!.textContent!;
+            player.setAttribute("aria-label", title);
+            if ("mediaSession" in navigator && "MediaMetadata" in window) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title,
+                    artist: "Highlife Church",
+                    artwork: [
+                        { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+                    ],
+                });
+            }
+            scrubbing = false;
+            audio.src = row.href;
+            syncDuration();
+        }
+        audio.play().catch((error) => {
+            if (row === current && error.name !== "AbortError") showError();
+        });
+    });
+</script>

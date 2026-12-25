@@ -1,32 +1,34 @@
-/* Mirrors the Podcasts grid so columns line up */
 .grid {
     display: grid;
-    grid-template-columns: 34% 58%;
-    justify-content: space-between;
-    align-items: start;
-    padding: 56px 0;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 36px 16px;
+    padding: 48px 0 32px;
 }
 .grid img {
     width: 88px;
     height: auto;
     display: block;
 }
-.details dl {
+.grid dl {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 20px 56px;
     margin: 0;
 }
-.details dt {
-    color: #8fa9b5;
+.grid dt {
+    color: #a9c0cb;
     font-size: 12px;
-    letter-spacing: 0.06em;
+    font-weight: 550;
+    letter-spacing: 0.075em;
     text-transform: uppercase;
     margin-bottom: 4px;
 }
-.details dd {
+.grid dd {
     margin: 0;
-    font-weight: 560;
+    font-weight: 550;
+    overflow-wrap: anywhere;
 }
 .footer a {
     text-decoration: none;
@@ -34,29 +36,50 @@
 .footer a:hover {
     text-decoration: underline;
 }
-.details small {
-    display: block;
-    margin-top: 36px;
-    padding-top: 16px;
-    border-top: 1px solid #ffffff24;
-    color: #8fa9b5;
+.grid small {
+    color: #a9c0cb;
     font-size: 13px;
 }
-@media (max-width: 620px) {
+.top {
+    display: inline-flex;
+    gap: 8px;
+    justify-self: end;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 530;
+    padding-block: 8px;
+}
+.top svg {
+    rotate: -90deg;
+    color: #a9ecd8;
+    font-size: 17px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .top svg {
+        transition: translate 0.25s;
+    }
+    .top:hover svg,
+    .top:focus-visible svg {
+        translate: 0 -4px;
+    }
+}
+@media (max-width: 680px) {
     .grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 32px 12px;
         padding: 40px 0;
     }
     .grid img {
-        width: 64px;
+        width: 70px;
     }
-}
-@media (min-width: 621px) {
-    .details {
-        text-align: right;
+    .top {
+        grid-area: 1 / 2;
     }
-    .details dl {
-        justify-content: flex-end;
+    .grid small,
+    .grid dl {
+        grid-column: 1 / -1;
+    }
+    .grid dl {
+        justify-content: space-between;
+        gap: 16px;
     }
 }

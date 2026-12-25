@@ -1,35 +1,48 @@
 .announcements {
-    background: #e8f2ee;
+    background: #e6f3ed;
+    --line: #bed9ce;
 }
 .grid {
-    padding: var(--space) 0;
+    padding-block: clamp(56px, 5vw, 80px);
     display: grid;
     grid-template-columns: 34% 58%;
     justify-content: space-between;
-    align-items: start;
+    overflow-wrap: anywhere;
+}
+.intro {
+    align-self: start;
+}
+.intro h2 {
+    margin: 0;
+    color: #103f38;
 }
 .eyebrow {
-    margin-bottom: 8px;
-    font-size: 13px;
+    margin-bottom: 14px;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--green);
 }
 /* Generic prose: content is free-form markdown */
 .body {
+    align-self: center;
+    min-width: 0;
     color: #29434b;
 }
 .body > :global(* + *) {
     margin-top: 1em;
 }
-.body :global(:is(h3, h4)) {
+.body :global(:is(h2, h3, h4)) {
     margin: 1.6em 0 0;
     font-size: 18px;
     font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
     color: #173442;
 }
-.body :global(:is(h3, h4) + *) {
+.body :global(h2) {
+    font-size: 22px;
+}
+.body :global(:is(h2, h3, h4) + *) {
     margin-top: 0.4em;
 }
 .body :global(:is(ul, ol)) {
@@ -55,11 +68,49 @@
 .body :global(a) {
     color: var(--green);
 }
-@media (max-width: 620px) {
+.body :global(table) {
+    width: 100%;
+    margin: 26px 0;
+    overflow-wrap: normal;
+}
+/* Keep wider tables scrollable within the column. */
+.body :global(table:not(:has(th:nth-child(3)))) {
+    display: table;
+    overflow-wrap: anywhere;
+}
+.body :global(:is(td, th)) {
+    padding-right: clamp(12px, 2vw, 28px);
+    line-height: 1.45;
+}
+.body :global(:is(td, th):last-child) {
+    padding-right: 0;
+}
+.body :global(td:first-child) {
+    min-width: 9em;
+    color: #154e43;
+    font-weight: 560;
+    text-wrap: balance;
+}
+.body :global(th) {
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-size: 12px;
+    font-weight: 650;
+}
+.body > :global(:first-child) {
+    margin-top: 0;
+}
+.body > :global(:last-child) {
+    margin-bottom: 0;
+}
+@media (max-width: 680px) {
     .grid {
         display: block;
     }
     .body {
-        margin-top: 24px;
+        margin-top: 22px;
+    }
+    .eyebrow {
+        margin-bottom: 8px;
     }
 }
