@@ -1,0 +1,161 @@
+.player {
+    --accent: #b8efdc;
+    margin-top: 6px;
+    color: #e5f4f4;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+.player:not(:last-child) {
+    margin-bottom: 12px;
+}
+.timeline,
+.tools {
+    display: flex;
+    align-items: center;
+}
+.timeline {
+    gap: 14px;
+    color: #d1e7ea;
+}
+.timeline span {
+    min-width: 4.5ch;
+}
+.timeline span:last-child {
+    text-align: right;
+}
+.timeline input {
+    flex: 1;
+    min-width: 0;
+}
+.player input {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    height: 44px;
+    border: none;
+    background: linear-gradient(
+            to right,
+            var(--accent) var(--progress, 0%),
+            #7196a3 var(--progress, 0%)
+        )
+        center / 100% 4px no-repeat;
+    cursor: pointer;
+}
+.player input::-webkit-slider-thumb {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.player input::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.player input:disabled::-webkit-slider-thumb {
+    visibility: hidden;
+}
+.player input:disabled::-moz-range-thumb {
+    visibility: hidden;
+}
+.player button,
+.speed select {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 570;
+    color: inherit;
+    cursor: pointer;
+    height: 44px;
+    border-radius: 6px;
+}
+.player button {
+    width: 44px;
+    display: grid;
+    place-items: center;
+}
+.player button:first-child {
+    margin-left: -9px;
+}
+.player text {
+    font-size: 10px;
+    font-weight: 680;
+}
+.speed {
+    position: relative;
+    margin-left: 6px;
+}
+.speed select {
+    padding: 0 23px 0 6px;
+    text-align: center;
+}
+.speed option {
+    background-color: #133447;
+}
+.speed svg {
+    position: absolute;
+    top: calc(50% - 4px);
+    right: 6px;
+    pointer-events: none;
+}
+.tools button[data-mute] {
+    margin-left: auto;
+}
+.tools input {
+    width: min(24%, 92px);
+}
+.tools [data-silent] .sound,
+.tools button:not([data-silent]) .silent {
+    display: none;
+}
+.player :is(input, select, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+.player :disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+.player:not([data-error]) p span,
+.player[data-error] :is(.timeline, .tools) {
+    display: none;
+}
+.player p a {
+    color: var(--accent);
+}
+.player p a:hover {
+    color: #fff;
+}
+@media (forced-colors: active) {
+    .player input {
+        appearance: auto;
+    }
+}
+@media (hover: hover) {
+    .player :is(button, select):enabled:hover {
+        color: var(--accent);
+        background-color: #ffffff12;
+    }
+    .player input:hover::-webkit-slider-thumb {
+        box-shadow: 0 0 0 5px #b8efdc29;
+    }
+    .player input:hover::-moz-range-thumb {
+        box-shadow: 0 0 0 5px #b8efdc29;
+    }
+}
+@media (pointer: coarse) {
+    .tools input {
+        display: none;
+    }
+    .tools button[data-mute] {
+        margin-right: -10px;
+    }
+    .speed select {
+        font-size: 16px;
+    }
+}

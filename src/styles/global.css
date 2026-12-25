@@ -19,7 +19,7 @@ body {
     --purple: #874677;
     --blue: #156280;
     --line: #c9d3d0;
-    --space: 88px;
+    --space: clamp(64px, 7vw, 96px);
 }
 .wrap {
     width: min(86%, 1080px);
@@ -44,6 +44,11 @@ a {
 a:hover {
     color: var(--green);
 }
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 5px;
+}
 header,
 footer {
     background: #132e3e;
@@ -53,28 +58,40 @@ header a:hover,
 footer a:hover {
     color: #aeeede;
 }
-:is(main, #announcements) h2 {
-    font-size: 36px;
-    line-height: 1.14;
-    font-weight: 580;
-    letter-spacing: -0.048em;
-    margin-bottom: 22px;
+main h2 {
+    font-size: clamp(36px, 4vw, 54px);
+    line-height: 1.08;
+    font-weight: 560;
+    letter-spacing: -0.055em;
+    margin-bottom: 24px;
+    text-wrap: balance;
 }
 blockquote {
-    color: var(--tone, var(--green));
-    line-height: 1.48;
-    letter-spacing: -0.02em;
-    font-weight: 500;
+    color: #214944;
+    font:
+        1.2em/1.46 Georgia,
+        "Times New Roman",
+        serif;
+    letter-spacing: -0.014em;
     margin-top: 24px;
     text-wrap: pretty;
 }
 cite {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font:
-        580 13px/1.4 DM,
+        560 14px/1.4 DM,
         sans-serif;
-    letter-spacing: 0;
-    margin-top: 10px;
+    letter-spacing: -0.01em;
+    margin-top: 14px;
+}
+cite::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
 }
 /* Tables from the CMS editor; scroll sideways on narrow screens. */
 table {
@@ -106,9 +123,6 @@ tr:last-child td {
     body {
         font-size: 15px;
         --space: 56px;
-    }
-    :is(main, #announcements) h2 {
-        font-size: 30px;
     }
 }
 @media (prefers-reduced-motion: no-preference) {

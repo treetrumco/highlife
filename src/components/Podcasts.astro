@@ -1,7 +1,8 @@
 ---
 import { getEntry } from "astro:content";
+import Icon from "@/components/Icon.astro";
+import PodcastPlayer from "@/components/PodcastPlayer.astro";
 import episodes from "@/data/episodes.json";
-import Icon from "./Icon.astro";
 import styles from "./Podcasts.module.css";
 
 const podcast = (await getEntry("podcasts", "podcasts"))!.data;
@@ -13,70 +14,59 @@ const podcast = (await getEntry("podcasts", "podcasts"))!.data;
     data-feed={podcast.feedUrl}
     data-count={podcast.count}
 >
-    <div>
-        <h2>Podcasts</h2>
-        <a href={podcast.url}>
-            All messages on Podbean <Icon name="arrow-up-right" />
-        </a>
-    </div>
-    <div class={styles.episodes}>
-        <div id="list">
-            {episodes.slice(0, podcast.count).map(({ url, title, details }) => (
-                <a class={styles.episode} href={url}>
-                    <span>
-                        <span class={styles.action} data-action>
-                            Play{" "}
-                        </span>
-                        <span data-title>{title}</span>
-                        <small>{details}</small>
-                    </span>
-                </a>
-            ))}
+    <div class:list={["wrap", styles.grid]}>
+        <div class={styles.intro}>
+            <h2>Podcasts</h2>
+            <a href={podcast.url}>
+                All messages on Podbean <Icon name="arrow-up-right" />
+            </a>
         </div>
-        <audio controls hidden preload="none"></audio>
-        <p role="status"></p>
+        <div class={styles.episodes}>
+            <div id="list">
+                {episodes.slice(0, podcast.count).map(({ url, title, details }) => (
+                    <a class={styles.episode} href={url}>
+                        <span>
+                            <span class={styles.action} data-action>
+                                Play{" "}
+                            </span>
+                            <span data-title>{title}</span>
+                            <span class={styles.meta}>
+                                <small>{details}</small>
+                                <svg
+                                    width="18"
+                                    height="14"
+                                    viewBox="0 0 18 14"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    {[6, 12, 8, 10].map((height, i) => (
+                                        <path
+                                            d={`M${1.5 + i * 5} ${7 - height / 2}v${height}`}
+                                            style={`animation-delay: -${i * 150}ms`}
+                                        />
+                                    ))}
+                                </svg>
+                            </span>
+                        </span>
+                    </a>
+                ))}
+            </div>
+            <PodcastPlayer url={podcast.url} />
+        </div>
     </div>
 </section>
 <script>
     const list = document.querySelector<HTMLElement>("#list")!;
-    const audio = document.querySelector("audio")!;
-    const message = document.querySelector("#podcasts [role=status]")!;
-    function syncPlayer() {
-        for (const row of list.querySelectorAll("a")) {
-            const active = audio.src === row.href && !audio.paused;
-            row.toggleAttribute("data-playing", active);
-            row.querySelector("[data-action]")!.textContent = active ? "Pause " : "Play ";
-        }
-    }
-    audio.addEventListener("play", syncPlayer);
-    audio.addEventListener("pause", syncPlayer);
-    syncPlayer();
-    list.addEventListener("click", (event) => {
-        if (!(event.target instanceof Element)) return;
-        const row = event.target.closest("a");
-        if (!row || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (audio.src !== row.href) {
-            list.querySelector("[aria-current]")?.removeAttribute("aria-current");
-            row.setAttribute("aria-current", "true");
-            audio.src = row.href;
-            audio.setAttribute("aria-label", row.querySelector("[data-title]")!.textContent!);
-            audio.hidden = false;
-        }
-        message.textContent = "";
-        if (!audio.paused) audio.pause();
-        else
-            audio.play().catch((error) => {
-                if (error.name !== "AbortError")
-                    message.textContent = "Unable to play here. Try the Podbean link.";
-            });
-    });
     // Keep the bundled episodes available offline.
     async function refreshEpisodes() {
         const { feed, count } = document.querySelector<HTMLElement>("#podcasts")!.dataset;
         const response = await fetch(feed!);
         if (!response.ok) return;
         const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+        // Keep the current selection and keyboard focus if the feed was slow.
+        if (list.querySelector("[aria-current]") || list.contains(document.activeElement)) return;
         const rows = Array.from(xml.querySelectorAll("item"))
             .slice(0, Number(count))
             .map((item) => {
@@ -103,10 +93,7 @@ const podcast = (await getEntry("podcasts", "podcasts"))!.data;
                     " min";
                 return row;
             });
-        if (rows.length && audio.hidden && !list.contains(document.activeElement))
-            list.replaceChildren(...rows);
+        if (rows.length) list.replaceChildren(...rows);
     }
-    refreshEpisodes()
-        .then(syncPlayer)
-        .catch(() => {});
+    refreshEpisodes().catch(() => {});
 </script>
