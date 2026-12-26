@@ -6,7 +6,7 @@
     border-bottom: 1px solid var(--line);
 }
 .copy h2 + p {
-    font-size: clamp(22px, 2.1vw, 31px);
+    font-size: 28px;
     line-height: 1.33;
     letter-spacing: -0.035em;
     font-weight: 460;
@@ -25,12 +25,12 @@
 @media (width > 760px) {
     .copy:has(h2 + p:not(:last-child)) {
         columns: 2;
-        column-gap: 8%;
+        column-gap: var(--column-gap);
         font-size: 17px;
     }
     .copy h2 + p {
         break-after: column;
-        padding-right: 4%;
+        padding-right: 20px;
     }
     .copy h2 + p + p {
         margin-top: 0;
@@ -40,7 +40,7 @@
     position: relative;
     isolation: isolate;
     background: #0e2738;
-    padding-block: clamp(72px, 8vw, 128px);
+    padding-block: 112px;
 }
 .verse img,
 .verse::before {
@@ -62,7 +62,7 @@
 .verse blockquote {
     margin: 0;
     max-width: 70%;
-    font-size: clamp(26px, 2.35vw, 34px);
+    font-size: 32px;
     color: #fff;
     line-height: 1.34;
     letter-spacing: -0.022em;
@@ -72,14 +72,24 @@
     margin-top: 24px;
     font-size: 15px;
 }
+@media (max-width: 1100px) {
+    .copy h2 + p {
+        font-size: 22px;
+    }
+    .verse {
+        padding-block: 80px;
+    }
+    .verse blockquote {
+        font-size: 26px;
+    }
+}
 @media (max-width: 680px) {
     .verse {
-        --height: clamp(340px, 75vw, 420px);
-        padding-block: calc(var(--height) * 0.56) var(--space);
+        padding-block: 190px var(--space);
     }
     .verse img,
     .verse::before {
-        height: var(--height);
+        height: 340px;
     }
     .verse img {
         object-position: right;
@@ -89,6 +99,6 @@
     }
     .verse blockquote {
         max-width: none;
-        font-size: clamp(23px, 6.4vw, 27px);
+        font-size: 24px;
     }
 }
